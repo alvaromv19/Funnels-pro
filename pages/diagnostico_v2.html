@@ -293,6 +293,7 @@ var DEMO        = false;  // true = no guarda ni redirige
 var DEBUG       = false;  // true = muestra el panel verde de diagnóstico abajo. En producción va en false.
 var GRUPO_URL   = "https://chat.whatsapp.com/KeG4giKufWKIaoi1WuZeMx";
 var GUARDAR_URL = "https://script.google.com/macros/s/AKfycbyd3SvLe1EvowqZG3_i5XWL6Q3DGjySiJQ7cSVSclGaUAieHd5LnTRpibiF59d9iofhMQ/exec";
+var GHL_WEBHOOK_URL = "PEGA_AQUI_TU_URL_DEL_WEBHOOK_DE_GHL"; // <-- NUEVO
 
 // Fecha y hora de la clase en vivo. Cambiar aquí si se mueve.
 var EVENTO = "2026-10-16T19:00:00-05:00";
@@ -673,6 +674,15 @@ function guardar(estado, listo){
     };
     var cuerpo = JSON.stringify(datos);
 
+     // --- INICIO CÓDIGO NUEVO PARA GHL ---
+    if (estado === 'completo' && typeof GHL_WEBHOOK_URL !== 'undefined' && GHL_WEBHOOK_URL !== "") {
+      fetch(GHL_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: cuerpo
+      }).catch(function(e){ traza('Error GHL: ' + e.message); });
+    }
+    // --- FIN CÓDIGO NUEVO PARA GHL ---
     // Comprobado contra el despliegue real: Apps Script acepta este POST y
     // devuelve {"estado":"ok"} con cabeceras CORS. No hace falta no-cors,
     // ni iframes, ni trucos: se puede leer la respuesta y confirmar de verdad.
