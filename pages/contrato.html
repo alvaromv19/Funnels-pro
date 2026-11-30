@@ -1,856 +1,562 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contrato Oficial - Money Credit | LIFEOFNENA LLC</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <style>
-    :root {
-      --primary: #111827;
-      --accent: #2563eb;
-      --success: #15803d;
-      --bg: #f3f4f6;
-      --card: #ffffff;
-      --border: #d1d5db;
-      --text: #1f2937;
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: 20px;
-      line-height: 1.55;
-    }
-    .container { max-width: 860px; margin: 0 auto; }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 22px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-    }
-    .panel-admin { border-left: 5px solid #dc2626; background: #fff5f5; }
-    .panel-client { border-left: 5px solid var(--accent); }
-    .panel-onboarding { border-left: 5px solid var(--success); background: #f0fdf4; display: none; text-align: center; }
-    .panel h2 { margin-top: 0; font-size: 1.15rem; color: var(--primary); }
-    .section-label {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #dc2626;
-      font-weight: 700;
-      margin: 14px 0 8px 0;
-      border-bottom: 1px solid #fecaca;
-      padding-bottom: 4px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; }
-    input[type="text"], input[type="email"], input[type="number"], input[type="date"], select {
-      width: 100%;
-      padding: 8px 11px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.92rem;
-    }
-    .checkbox-group label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 500;
-      cursor: pointer;
-      margin-bottom: 6px;
-    }
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 12px 22px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      border-radius: 6px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: opacity 0.2s;
-    }
-    .btn:disabled { background: #9ca3af; cursor: not-allowed; }
-    .btn-secondary { background: #4b5563; }
-    .btn-danger { background: #dc2626; }
-    .btn-success { background: var(--success); }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Contrato Ruta 90 · LIFEOFNENA LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  /* Enlaces del contrato anterior (?cfg=...) siguen funcionando en la v1 */
+  if (new URLSearchParams(location.search).has("cfg")) {
+    location.replace(location.pathname.replace(/contrato(\.html)?$/, "contrato-v1.html") + location.search);
+  }
+</script>
+<style>
+  :root{
+    --bg:#0b1210; --card:#111c18; --line:#22332c; --ivory:#f4efe3; --paper:#fffdf8;
+    --mute:#a9b5ae; --neon:#3ddc97; --gold:#e2b857; --red:#ff6b5e; --ink:#1b1b1b; --ink-2:#4a4a4a;
+    --display:'Libre Baskerville', Georgia, 'Times New Roman', serif;
+    --body:'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ivory);font-family:var(--body);line-height:1.55;font-size:15px}
+  .wrap{max-width:880px;margin:0 auto;padding:22px 16px 80px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+  .brand{font-family:var(--display);font-size:17px;letter-spacing:.02em}
+  .brand small{display:block;font-family:var(--body);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .secure{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}
+  .secure b{color:var(--neon);font-weight:500}
+  h1.page{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.25;margin:0 0 6px}
+  .lede{color:var(--mute);margin:0 0 20px}
+  .steps{display:flex;gap:8px;margin:0 0 22px;flex-wrap:wrap}
+  .steps span{font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
+  .steps span.on{border-color:var(--gold);color:var(--gold)}
+  .steps span.done{border-color:var(--neon);color:var(--neon)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+  .card h2{font-family:var(--display);font-size:18px;margin:0 0 12px}
+  .card h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:18px 0 10px;font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  label{display:block;font-size:12.5px;color:var(--mute);margin-bottom:5px;font-weight:500}
+  input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],select{
+    width:100%;padding:11px 12px;background:#0d1613;border:1px solid var(--line);border-radius:9px;color:var(--ivory);font:inherit;font-size:15px}
+  input:focus,select:focus{outline:none;border-color:var(--gold)}
+  input[readonly]{opacity:.75}
+  .check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14px;color:var(--ivory);cursor:pointer}
+  .check input{margin-top:3px;width:18px;height:18px;accent-color:var(--gold);flex:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#1a1405;border:0;border-radius:10px;padding:14px 22px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn.ghost{background:transparent;color:var(--ivory);border:1px solid var(--line)}
+  .btn.neon{background:var(--neon);color:#062014}
+  .btn.sm{padding:8px 12px;font-size:13px}
+  .msg{margin-top:10px;font-size:14px}
+  .msg.err{color:var(--red)} .msg.ok{color:var(--neon)} .msg.info{color:var(--gold)}
+  .hint{font-size:12.5px;color:var(--mute);margin-top:6px}
+  .summary{display:grid;grid-template-columns:1fr auto;gap:6px 18px;font-size:14px}
+  .summary dt{color:var(--mute)} .summary dd{margin:0;text-align:right;font-weight:500}
+  .pill{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;background:#1c2a24;color:var(--neon);margin:2px 4px 2px 0}
+  .hidden{display:none!important}
+  .linkbox{word-break:break-all;background:#0d1613;border:1px dashed var(--line);border-radius:9px;padding:10px;font-size:13px;margin-top:10px}
+  .warn{border-left:3px solid var(--red);padding:8px 12px;background:#1d1312;border-radius:6px;font-size:13.5px;margin:10px 0}
 
-    /* Hoja del Contrato A4 */
-    #contract-document {
-      background: #ffffff;
-      padding: 35px 45px;
-      border-radius: 4px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      font-family: 'Georgia', 'Times New Roman', serif;
-      color: #000000;
-      font-size: 10pt;
-      line-height: 1.5;
-      text-align: justify;
-    }
-    #contract-document h1 {
-      font-size: 12.5pt;
-      text-align: center;
-      text-transform: uppercase;
-      margin-top: 0;
-      margin-bottom: 18px;
-      line-height: 1.35;
-    }
-    #contract-document h2 {
-      font-size: 10.5pt;
-      text-transform: uppercase;
-      margin-top: 18px;
-      margin-bottom: 6px;
-      border-bottom: 1px solid #d1d5db;
-      padding-bottom: 3px;
-      page-break-after: avoid;
-    }
-    #contract-document h3 {
-      font-size: 10pt;
-      margin-top: 12px;
-      margin-bottom: 4px;
-      page-break-after: avoid;
-    }
-    #contract-document p, #contract-document li {
-      page-break-inside: avoid;
-      margin-bottom: 7px;
-    }
-    #contract-document ul { padding-left: 20px; margin-top: 4px; margin-bottom: 8px; }
-    .dyn {
-      font-weight: bold;
-      background-color: #fef08a;
-      padding: 0 3px;
-      border-radius: 2px;
-    }
-    .pdf-clean .dyn { background-color: transparent !important; padding: 0 !important; }
-    .pdf-clean .hide-in-pdf { display: none !important; }
+  /* ===== Documento ===== */
+  .paper{background:var(--paper);color:var(--ink);border-radius:6px;padding:46px 52px;box-shadow:0 18px 50px rgba(0,0,0,.45);margin-bottom:18px}
+  .doc{color:var(--ink);background:var(--paper);font-family:Georgia,'Times New Roman',serif;font-size:10.2pt;line-height:1.55;text-align:justify;hyphens:auto}
+  .doc .doc-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1b1b1b;padding-bottom:10px;margin-bottom:18px;font-family:var(--body);text-align:left}
+  .doc .doc-head .co{font-family:var(--display);font-size:12pt;font-weight:700;letter-spacing:.04em}
+  .doc .doc-head .meta{font-size:7.8pt;color:#555;text-align:right;line-height:1.45}
+  .doc h1{font-family:var(--display);font-size:12.6pt;text-align:center;text-transform:uppercase;line-height:1.4;margin:6px 0 4px;letter-spacing:.02em}
+  .doc .sub{text-align:center;font-style:italic;color:#555;margin:0 0 18px;font-size:9.5pt}
+  .doc h2{font-family:var(--display);font-size:10.2pt;text-transform:uppercase;letter-spacing:.03em;margin:20px 0 7px;padding-bottom:3px;border-bottom:1px solid #cfc8b8;break-after:avoid;page-break-after:avoid}
+  .doc h3{font-size:10.2pt;margin:12px 0 5px;break-after:avoid;page-break-after:avoid}
+  .doc p{margin:0 0 7px}
+  .doc ul,.doc ol{margin:4px 0 8px;padding-left:22px}
+  .doc li{margin-bottom:5px}
+  .doc .box{border:1px solid #cfc8b8;background:#faf6ec;padding:10px 14px;margin:8px 0 10px;border-radius:3px;page-break-inside:avoid;break-inside:avoid}
+  .doc .dyn{font-weight:700;background:#fdf0bf;padding:0 3px;border-radius:2px}
+  .doc.pdf .dyn{background:transparent;padding:0}
+  /* html2canvas solapa palabras con texto justificado: en el PDF se alinea a la izquierda y con ancho fijo */
+  .doc.pdf{text-align:left;hyphens:none;-webkit-hyphens:none}
+  .doc.pdf .sig-table td{display:table-cell;width:50%}
+  .doc.pdf{font-size:10pt}
+  .doc table.terms{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:9.6pt;page-break-inside:avoid}
+  .doc table.terms td{border:1px solid #cfc8b8;padding:6px 9px;vertical-align:top}
+  .doc table.terms td:first-child{width:36%;background:#faf6ec;font-weight:700}
+  .sig-table{width:100%;border-collapse:collapse;margin-top:18px;page-break-inside:avoid;break-inside:avoid;text-align:left}
+  .sig-table td{width:50%;vertical-align:top;padding:12px 14px;border:1px solid #9b9484;font-size:9.4pt}
+  .sig-co{font-family:'Brush Script MT','Segoe Script','Lucida Handwriting',cursive;font-size:24pt;color:#1e3a8a;height:64px;display:flex;align-items:center}
+  .sig-img{height:64px;display:flex;align-items:center}
+  .sig-img img{max-height:62px;max-width:230px}
+  .sig-empty{height:64px;display:flex;align-items:center;color:#999;font-style:italic;font-size:9pt}
+  .audit{margin-top:16px;border:1px solid #9b9484;background:#f6f3ea;padding:10px 12px;font-family:'Courier New',monospace;font-size:7.6pt;line-height:1.5;text-align:left;word-break:break-all;page-break-inside:avoid;break-inside:avoid}
+  .audit b{font-family:var(--body)}
 
-    .sig-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 20px;
-      page-break-inside: avoid;
-    }
-    .sig-table td {
-      width: 50%;
-      vertical-align: top;
-      padding: 12px;
-      border: 1px solid #9ca3af;
-    }
-    .company-signature {
-      font-family: 'Brush Script MT', 'Segoe Script', cursive;
-      font-size: 22pt;
-      color: #1e3a8a;
-      height: 65px;
-      display: flex;
-      align-items: center;
-    }
-    #sig-canvas {
-      border: 2px dashed #6b7280;
-      border-radius: 6px;
-      background: #f9fafb;
-      cursor: crosshair;
-      touch-action: none;
-      width: 100%;
-      max-width: 320px;
-      height: 110px;
-      display: block;
-    }
-    .sig-preview-img {
-      display: none;
-      max-width: 240px;
-      max-height: 80px;
-      object-fit: contain;
-      margin-bottom: 6px;
-    }
-    .audit-box {
-      margin-top: 20px;
-      padding: 10px 12px;
-      border: 1px solid #9ca3af;
-      background: #f8fafc;
-      font-family: monospace;
-      font-size: 8pt;
-      page-break-inside: avoid;
-    }
-    .status-msg { margin-top: 12px; font-weight: 600; font-size: 0.92rem; }
-  </style>
+  /* Firma */
+  #sig-wrap{position:relative;background:#fff;border-radius:10px;border:2px dashed #c9c1ad;touch-action:none}
+  #sig-canvas{display:block;width:100%;height:170px;cursor:crosshair;touch-action:none}
+  #sig-wrap .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#a59d89;font-size:14px;pointer-events:none}
+  #sig-wrap .line{position:absolute;left:24px;right:24px;bottom:38px;border-bottom:1px solid #d9d2c0;pointer-events:none}
+
+  @media (max-width:640px){
+    .paper{padding:26px 18px}
+    .doc{font-size:10pt;text-align:left}
+    h1.page{font-size:22px}
+    .sig-table td{display:block;width:100%}
+  }
+</style>
 </head>
 <body>
+<div class="wrap">
 
-<div class="container">
-  <!-- PANEL EXCLUSIVO DE SOPORTE / ADMINISTRACIÓN (Se oculta para el cliente) -->
-  <div id="admin-panel" class="panel panel-admin">
-    <h2>🛠️ Panel de Administración y Soporte (Generador de Contrato Post-Cierre)</h2>
-    <p style="font-size:0.85rem; margin-top:0;">Carga aquí los datos levantados por el Closer en la llamada. En el contrato del cliente solo se mostrará la modalidad de pago que selecciones aquí.</p>
+  <div class="top">
+    <div class="brand">Mercedes Ríos<small>LIFEOFNENA LLC · Florida, EE. UU.</small></div>
+    <div class="secure">🔒 <span>Firma electrónica <b>ESIGN · UETA</b></span></div>
+  </div>
 
-    <!-- PUNTO 1 OCULTO CON DIRECCIÓN DE SAINT PETERSBURG Y WEBHOOK FIJOS -->
-    <div id="hidden-config-section" style="display:none;">
-      <div class="section-label">1. Configuración de Empresa y Respaldo</div>
+
+  <section id="view-loading"><p class="lede">Cargando tu contrato…</p></section>
+
+  <!-- ================= ENLACE INVÁLIDO ================= -->
+  <section id="view-invalid" class="hidden">
+    <h1 class="page">No encontramos tu contrato</h1>
+    <p class="lede" id="invalid-reason">El enlace está incompleto o tu contrato todavía se está preparando. Escríbele a tu asesora por WhatsApp para que te envíe el enlace correcto.</p>
+  </section>
+
+  <!-- ================= YA FIRMADO ================= -->
+  <section id="view-signed" class="hidden">
+    <h1 class="page">Este contrato ya está firmado</h1>
+    <p class="lede">Contrato N.º <b id="sg-num"></b>, firmado el <span id="sg-date"></span>.</p>
+    <a class="btn" id="sg-pdf" target="_blank" rel="noopener">Descargar mi contrato en PDF</a>
+  </section>
+
+  <!-- ================= CLIENTE ================= -->
+  <section id="view-client" class="hidden">
+    <h1 class="page" id="c-title">Tu contrato Ruta 90</h1>
+    <p class="lede">Léelo completo antes de firmar. Está en español y es el mismo documento que firma Mercedes Ríos por LIFEOFNENA LLC. Al firmar recibes tu copia en PDF, también por correo y WhatsApp.</p>
+    <div class="steps"><span id="st1" class="on">1 · Tus datos</span><span id="st2">2 · Lee el contrato</span><span id="st3">3 · Firma</span></div>
+
+    <div class="card">
+      <h2>Resumen de tu inscripción</h2>
+      <dl class="summary" id="c-summary"></dl>
+    </div>
+
+    <div class="card" id="c-data">
+      <h2>1 · Tus datos para el contrato</h2>
       <div class="grid">
-        <div>
-          <label>Domicilio LIFEOFNENA LLC (Florida):</label>
-          <input type="text" id="cfg-company-address" value="7901 4TH St N Ste 300, Saint Petersburg, Florida, US 33702-4399" />
-        </div>
-        <div>
-          <label>Webhook URL de Make (Respaldo en Drive):</label>
-          <input type="text" id="cfg-webhook" value="https://hook.us2.make.com/l5a1jgewhykugo81lm47gd0w2is6rtpf" />
-        </div>
-        <div>
-          <label>Link de Agenda Onboarding (Opcional):</label>
-          <input type="text" id="cfg-onboarding-url" placeholder="https://calendly.com/..." />
-        </div>
+        <div style="grid-column:1/-1"><label>Nombre completo (como aparece en tu documento) *</label><input type="text" id="c-n" autocomplete="name" /></div>
+        <div><label>Tipo de documento *</label>
+          <select id="c-dt"><option>Pasaporte</option><option>Documento nacional de identidad</option><option>Licencia de conducir (EE. UU.)</option><option>Otro</option></select></div>
+        <div><label>Número de documento *</label><input type="text" id="c-di" autocomplete="off" /></div>
+        <div style="grid-column:1/-1"><label>Domicilio completo (calle, número, ciudad) *</label><input type="text" id="c-ad" autocomplete="street-address" /></div>
+        <div><label>País de residencia *</label><input type="text" id="c-co" autocomplete="country-name" /></div>
+        <div><label>Correo electrónico *</label><input type="email" id="c-e" autocomplete="email" /></div>
+        <div><label>WhatsApp</label><input type="tel" id="c-t" autocomplete="tel" /></div>
       </div>
+      <div style="margin-top:14px"><button class="btn" onclick="Client.toContract()">Continuar y leer el contrato</button></div>
+      <div id="c-data-msg" class="msg"></div>
     </div>
 
-    <div class="section-label">Datos Personales del Cliente (Levantados en Llamada)</div>
-    <div class="grid">
-      <div>
-        <label>Nombre Completo del Cliente:</label>
-        <input type="text" id="cli-name" placeholder="Ej. Carlos Mendoza" oninput="syncContract()" />
-      </div>
-      <div>
-        <label>N° Documento / Pasaporte:</label>
-        <input type="text" id="cli-id" placeholder="Ej. PE9876543" oninput="syncContract()" />
-      </div>
-      <div>
-        <label>Domicilio Completo:</label>
-        <input type="text" id="cli-address" placeholder="Av. Principal 123, Ciudad" oninput="syncContract()" />
-      </div>
-      <div>
-        <label>País de Residencia:</label>
-        <input type="text" id="cli-country" placeholder="Ej. Perú" oninput="syncContract()" />
-      </div>
-      <div>
-        <label>Correo Electrónico del Cliente:</label>
-        <input type="email" id="cli-email" placeholder="cliente@email.com" oninput="syncContract()" />
-      </div>
+    <div class="paper"><div id="contract" class="doc"></div></div>
+
+    <div class="card" id="c-sign">
+      <h2>3 · Firma</h2>
+      <label class="check"><input type="checkbox" id="k-read" onchange="Client.gate()" /> <span>Leí el contrato completo, en español, y entiendo lo que incluye, el precio y la forma de pago (Cláusula Cuarta), la garantía (Cláusula Séptima) y la política de reembolsos (Cláusula Octava).</span></label>
+      <label class="check"><input type="checkbox" id="k-esign" onchange="Client.gate()" /> <span>Acepto firmar y recibir este contrato por medios electrónicos, y que mi firma electrónica tiene la misma validez que una firma en papel.</span></label>
+      <div style="margin:14px 0 6px"><label>Escribe tu nombre completo exactamente como figura arriba *</label><input type="text" id="k-name" oninput="Client.gate()" autocomplete="off" /></div>
+      <label style="margin-top:12px">Dibuja tu firma con el dedo o el mouse *</label>
+      <div id="sig-wrap"><canvas id="sig-canvas"></canvas><div class="line"></div><div class="ph" id="sig-ph">Firma aquí</div></div>
+      <div style="margin-top:8px"><button class="btn ghost sm" onclick="Sig.clear()">Borrar firma</button></div>
+      <div style="margin-top:18px"><button class="btn" id="btn-sign" disabled onclick="Client.sign()">Firmar contrato y descargar mi copia</button></div>
+      <div id="sign-msg" class="msg"></div>
     </div>
 
-    <div class="section-label">Condiciones Comerciales del Cierre</div>
-    <div class="checkbox-group" style="margin-bottom: 12px;">
-      <label style="font-weight:700; margin-bottom:4px;">Bonos de Acción Rápida Incluidos (Cláusula Tercera B):</label>
-      <label><input type="checkbox" id="cfg-b1" /> Membresía Ruta Black por 12 meses</label>
-      <label><input type="checkbox" id="cfg-b2" /> La Agenda Privada</label>
-      <label><input type="checkbox" id="cfg-b3" /> El Acelerador (Primeros 5 clientes - Tope $200 USD)</label>
+    <div class="card hidden" id="c-done">
+      <h2>✅ Contrato firmado</h2>
+      <p style="margin:0 0 6px">Tu copia en PDF se descargó en tu dispositivo y quedó guardada en el sistema de LIFEOFNENA LLC. También te llega por correo y WhatsApp.</p>
+      <p class="hint" style="margin-top:0">N.º de contrato: <b id="done-id"></b></p>
+      <div id="done-pay" class="hidden" style="margin:16px 0">
+        <p style="margin:0 0 10px"><b>Último paso:</b> completa tu pago para activar tu inscripción.</p>
+        <a class="btn neon" id="done-pay-btn" target="_blank" rel="noopener">Pagar ahora</a>
+        <p class="hint" id="done-pay-note"></p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn ghost" onclick="Client.redownload()">Descargar mi PDF otra vez</button>
+      </div>
+      <p class="hint" style="margin-top:14px">Tu asesora te escribirá por WhatsApp para agendar tu sesión de Onboarding.</p>
     </div>
-
-    <div class="grid">
-      <div>
-        <label>Modalidad de Pago Acordada (Única visible en el contrato):</label>
-        <select id="cfg-pay-mode">
-          <option value="A">Pago Único — $2,000.00 USD</option>
-          <option value="E">Pago Único — $1,500.00 USD</option>
-          <option value="B">Plan de 2 Cuotas de $1,000.00 USD (Total: $2,000.00 USD)</option>
-          <option value="C">Plan de 3 Cuotas de $700.00 USD (Total: $2,100.00 USD)</option>
-          <option value="D">Reserva de Cupo + Saldo Pendiente</option>
-        </select>
-      </div>
-
-      <!-- Campos para Opción B (2 cuotas de $1,000) -->
-      <div id="box-opt-b" style="display:none;">
-        <label>Fecha Límite 2da Cuota ($1,000.00 USD):</label>
-        <input type="date" id="cfg-b-date2" />
-      </div>
-
-      <!-- Campos para Opción C (3 cuotas de $700) -->
-      <div id="box-opt-c-d2" style="display:none;">
-        <label>Fecha Límite 2da Cuota ($700.00 USD):</label>
-        <input type="date" id="cfg-c-date2" />
-      </div>
-      <div id="box-opt-c-d3" style="display:none;">
-        <label>Fecha Límite 3ra Cuota ($700.00 USD):</label>
-        <input type="date" id="cfg-c-date3" />
-      </div>
-
-      <!-- Campos para Opción D (Reserva variable) -->
-      <div id="box-opt-d-base" style="display:none;">
-        <label>Ticket Base de la Reserva:</label>
-        <select id="cfg-d-base" onchange="updateReservaSaldo()">
-          <option value="2000">$2,000.00 USD</option>
-          <option value="1500">$1,500.00 USD</option>
-        </select>
-      </div>
-      <div id="box-opt-d-res" style="display:none;">
-        <label>Monto de Reserva Abonado Hoy (USD):</label>
-        <input type="number" id="cfg-d-res" value="500.00" step="0.01" oninput="updateReservaSaldo()" />
-      </div>
-      <div id="box-opt-d-bal" style="display:none;">
-        <label>Saldo Restante a Pagar (USD):</label>
-        <input type="number" id="cfg-d-bal" value="1500.00" step="0.01" oninput="syncContract()" />
-      </div>
-      <div id="box-opt-d-date" style="display:none;">
-        <label>Fecha Límite para Completar el Saldo:</label>
-        <input type="date" id="cfg-d-date" />
-      </div>
-    </div>
-
-    <button class="btn btn-danger" onclick="generateClientLink()">🔗 Generar y Copiar Link para Enviar por WhatsApp al Cliente</button>
-    <div id="link-copied-msg" class="status-msg" style="color:#15803d;"></div>
-  </div>
-
-  <!-- BARRA SUPERIOR QUE VE EL CLIENTE AL ABRIR EL LINK DE WHATSAPP -->
-  <div id="client-welcome-bar" class="panel panel-client" style="display:none;">
-    <h2>👋 ¡Bienvenido(a) a Money Credit! Verifica tus Datos y Firma tu Contrato</h2>
-    <p style="font-size:0.9rem; margin-top:0;">Nuestro equipo de Soporte ya ha cargado tus datos personales en el contrato a continuación. Por favor léelo detenidamente, desplázate hasta el final para dibujar tu firma y se descargará automáticamente tu copia oficial en PDF.</p>
-    <button type="button" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="toggleClientEdit()">
-      ✏️ ¿Algún dato personal tiene un error ortográfico? Haz clic aquí para corregirlo
-    </button>
-    <div id="client-edit-box" class="grid" style="display:none; margin-top:14px;">
-      <div>
-        <label>Nombre Completo:</label>
-        <input type="text" id="edit-name" oninput="syncFromClientEdit()" />
-      </div>
-      <div>
-        <label>ID / Pasaporte:</label>
-        <input type="text" id="edit-id" oninput="syncFromClientEdit()" />
-      </div>
-      <div>
-        <label>Domicilio:</label>
-        <input type="text" id="edit-address" oninput="syncFromClientEdit()" />
-      </div>
-      <div>
-        <label>País:</label>
-        <input type="text" id="edit-country" oninput="syncFromClientEdit()" />
-      </div>
-      <div>
-        <label>Correo Electrónico:</label>
-        <input type="email" id="edit-email" oninput="syncFromClientEdit()" />
-      </div>
-    </div>
-  </div>
-
-  <!-- DOCUMENTO DEL CONTRATO -->
-  <div id="contract-document">
-    <h1>CONTRATO DE PRESTACIÓN DE SERVICIOS DE MENTORÍA, ACOMPAÑAMIENTO Y ESTRUCTURACIÓN ("MONEY CREDIT")</h1>
-
-    <p>Este Contrato de Prestación de Servicios (en adelante, el <strong>"Contrato"</strong>) se celebra en la fecha de su firma al pie del presente documento, entre las siguientes partes:</p>
-
-    <p><strong>I. LA PRESTADORA:</strong><br/>
-    <strong>LIFEOFNENA LLC</strong>, compañía de responsabilidad limitada debidamente organizada y existente bajo las leyes del Estado de Florida, Estados Unidos de América, registrada el 9 de febrero de 2024 ante el Departamento de Estado de Florida (Certificate of Status Tracking Number: 5866550542CC), con domicilio principal en <span id="doc-company-address" class="dyn">7901 4TH St N Ste 300, Saint Petersburg, Florida, US 33702-4399</span>, representada en este acto por su titular y representante autorizada, <strong>Mercedes Ríos</strong> (en adelante, "LA EMPRESA" o "Mercedes Ríos").</p>
-
-    <p><strong>II. EL CLIENTE:</strong><br/>
-    <span id="doc-cli-name" class="dyn">[NOMBRE DEL CLIENTE]</span>, mayor de edad, identificado(a) con documento de identidad / pasaporte número <span id="doc-cli-id" class="dyn">[NÚMERO ID / PASAPORTE]</span>, con domicilio en <span id="doc-cli-address" class="dyn">[DOMICILIO DEL CLIENTE]</span> y correo electrónico <span id="doc-cli-email" class="dyn">[CORREO ELECTRÓNICO]</span> (en adelante, <strong>"EL CLIENTE"</strong>).</p>
-
-    <p>LA EMPRESA y EL CLIENTE podrán ser denominados conjuntamente como las <strong>"Partes"</strong> e individualmente como la <strong>"Parte"</strong>.</p>
-
-    <h2>CLÁUSULA PRIMERA: OBJETO DEL CONTRATO</h2>
-    <p>Por medio del presente Contrato, LA EMPRESA se obliga a prestar a favor de EL CLIENTE el servicio de acompañamiento personalizado de noventa (90) días denominado "Money Credit" (derivado del evento Tu Ruta Financiera), ejecutado personalmente por Mercedes Ríos para un grupo limitado a diez (10) cupos, cuyo objetivo es guiar y acompañar paso a paso a EL CLIENTE en la estructuración o auditoría de su empresa en los Estados Unidos, la activación de su perfil bancario comercial, la gestión de acceso a crédito empresarial y la definición de su ruta de inversión, sin prometer ni garantizar montos de ingresos, rentabilidades ni sumas específicas de aprobación crediticia.</p>
-
-    <h2>CLÁUSULA SEGUNDA: ENTREGABLES PRINCIPALES DEL PROGRAMA ("RUTA 90")</h2>
-    <p>El núcleo del servicio tiene una duración de noventa (90) días calendario contados a partir de la Fecha de Inicio efectiva del acompañamiento (en adelante, <strong>"Ruta 90"</strong>) e incluye los siguientes entregables ejecutados paso a paso con EL CLIENTE:</p>
-    <ul>
-      <li><strong>Movimiento 1 · Tu Empresa:</strong>
-        <ul>
-          <li><strong>Modalidad A (Si EL CLIENTE no posee empresa en EE. UU.):</strong> Acompañamiento paso a paso, ejecutado conjuntamente con EL CLIENTE, para la formación de su compañía de responsabilidad limitada (<em>LLC</em>) en los Estados Unidos y la tramitación de su Número de Identificación del Empleador (<em>EIN</em>) ante el IRS.</li>
-          <li><strong>Modalidad B (Si EL CLIENTE ya posee una empresa en EE. UU.):</strong> Auditoría integral de la entidad existente —incluyendo estado registral, EIN, <em>Operating Agreement</em> y estructura— y corrección administrativa de los elementos que impiden su elegibilidad ante instituciones bancarias.</li>
-        </ul>
-      </li>
-      <li><strong>Movimiento 1.5 · Tu Activación:</strong> Acompañamiento en la apertura correcta de la cuenta bancaria de negocio y diseño de la estrategia de construcción de historial transaccional legítimo previo a las solicitudes de crédito. Queda expresamente establecido que las transacciones bancarias de activación deberán corresponder a <strong>operaciones comerciales reales con contrapartes reales</strong> (venta de productos o prestación de servicios documentables).</li>
-      <li><strong>Movimiento 2 · Tu Crédito:</strong> Acompañamiento estratégico para la solicitud y activación de líneas de crédito empresarial en los Estados Unidos que no dependan de los ahorros de EL CLIENTE. EL CLIENTE reconoce y acepta que la aprobación final y el monto del crédito otorgado dependen del perfil aplicable y de los criterios de evaluación propios de las instituciones financieras o bancos correspondientes.</li>
-      <li><strong>Movimiento 3 · Tu Portafolio:</strong> Definición y puesta en marcha inicial de la ruta de inversión de EL CLIENTE (en las verticales de bienes raíces, bolsa u oro), adaptada según su perfil de riesgo, disponibilidad de tiempo y capital o crédito recibido.</li>
-      <li><strong>Herramienta Incluida · La Calculadora de Ruta:</strong> Acceso a la herramienta de simulación comparativa para evaluar el comportamiento del capital y niveles de riesgo entre las rutas de bienes raíces, bolsa u oro antes de desplegar recursos.</li>
-    </ul>
-
-    <h2>CLÁUSULA TERCERA: BONOS INCLUIDOS Y CONDICIONES DE ACCIÓN RÁPIDA</h2>
-    <p>Adicionalmente a los entregables de la Cláusula Segunda, EL CLIENTE recibirá los siguientes bonos sin costo adicional sobre el precio pactado:</p>
-    <h3>A. Bonos Generales del Programa:</h3>
-    <ul>
-      <li><strong>Bono 1 · Academia Ruta Financiera:</strong> Acceso desde el día uno (1) al entrenamiento completo pregrabado sobre creación de LLC, obtención y construcción de crédito en Estados Unidos, y explicación detallada de las rutas de inversión. El acceso estará habilitado por un periodo de <strong>12 meses</strong> (salvo extensión expresa otorgada por LA EMPRESA).</li>
-      <li><strong>Bono 2 · El Movimiento 0:</strong> Acceso al módulo especial de cuatro (4) clases grabadas enfocado en vías legítimas de generación de capital de arranque para cubrir la inversión del programa y los costos de radicación de la empresa antes de la aprobación del primer crédito (incluyendo: <em>1. Para qué sirve este dinero y para qué no; 2. Las vías que existen; 3. Cálculo neto de costos y retenciones; 4. Cuándo parar y documentación para los 90 días</em>).</li>
-    </ul>
-    <h3>B. Bonos de Acción Rápida (Sujetos a Ventana de Cierre):</h3>
-    <p>Los siguientes beneficios solo formarán parte integrante de este Contrato si EL CLIENTE concretó su ingreso dentro de la ventana temporal o de cupo correspondiente (marcados con "X" los que aplican según el cierre en llamada):</p>
-    <ul>
-      <li><strong>(<span id="doc-b1" class="dyn">&nbsp;&nbsp;&nbsp;</span>) Membresía Ruta Black por 12 meses (Exclusivo para cierres hasta el día del evento a las 11:59 PM):</strong> Doce (12) meses de acceso sin costo mensual (valor público de $47 USD/mes) a la comunidad activa de inversiones, que incluye una (1) reunión semanal en vivo con expertos invitados y acceso a la biblioteca de clases grabadas.</li>
-      <li><strong>(<span id="doc-b2" class="dyn">&nbsp;&nbsp;&nbsp;</span>) La Agenda Privada (Exclusivo para cierres hasta el día siguiente del evento a las 11:59 PM):</strong> Acceso al listado estructurado de bancos y proveedores con los que trabaja LA EMPRESA y la secuencia exacta de solicitud para minimizar rechazos bancarios.</li>
-      <li><strong>(<span id="doc-b3" class="dyn">&nbsp;&nbsp;&nbsp;</span>) El Acelerador (Exclusivo para los primeros 5 clientes inscritos):</strong> Inicio prioritario en la Semana 1 sin lista de espera y cobertura por parte de LA EMPRESA del <strong>sobrecosto de tramitación por vía express</strong> de la radicación de la empresa (hasta un tope de $200 USD).</li>
-    </ul>
-
-    <h2>CLÁUSULA CUARTA: PRECIO, FORMA DE PAGO Y ORDEN DE FORMALIZACIÓN</h2>
-    <ul>
-      <li><strong>Orden de formalización y activación:</strong> Tras haber sido informado de las condiciones del programa en la llamada de admisión y haberse confirmado el pago inicial o de reserva acordado, EL CLIENTE recibe, lee íntegramente en idioma español y firma el presente Contrato a través del área de Soporte y Administración como requisito indispensable para formalizar su inscripción, programar su sesión de <em>Onboarding</em> e iniciar el cómputo de los noventa (90) días del programa.</li>
-      <li><strong>Precio Total del Servicio y Modalidad de Pago:</strong> El valor total de inversión por el programa <strong>Money Credit</strong> es de <strong><span id="doc-total-price" class="dyn">$2,000.00 USD (Dos mil dólares de los Estados Unidos de América)</span></strong>, pagaderos bajo la siguiente modalidad acordada:
-        <ul>
-          <li id="doc-single-payment-plan">
-            <strong>Modalidad de Pago Único:</strong> Un (1) solo pago total de <strong><span class="dyn">$2,000.00 USD</span></strong>.
-          </li>
-        </ul>
-      </li>
-      <li id="doc-mora-clause" style="display:none;"><strong>Mora e Incumplimiento de Pago:</strong> El retraso mayor a cinco (5) días calendario en el pago de cualquiera de las cuotas o saldos pactados en las fechas límite establecidas facultará a LA EMPRESA a suspender temporalmente las sesiones de acompañamiento, el acceso a las plataformas y la aplicación de las garantías de la Cláusula Quinta hasta la regularización total del saldo vencido.</li>
-    </ul>
-
-    <h2>CLÁUSULA QUINTA: GARANTÍA CONTRACTUAL DE RESULTADO Y ACOMPAÑAMIENTO</h2>
-    <p>LA EMPRESA otorga a EL CLIENTE una garantía fusionada y dividida en dos (2) remedios específicos según la naturaleza de cada etapa:</p>
-    <h3>5.1. Garantía sobre Estructura y Ruta (Empresa O Ruta a los 90 días):</h3>
-    <p>Si al cumplirse los <strong>noventa (90) días calendario</strong> de acompañamiento, y habiendo EL CLIENTE cumplido con sus obligaciones detalladas en el numeral 5.3 ("Hacer su parte"), EL CLIENTE no tiene su empresa formada (o auditada y corregida, en caso de haber ingresado con empresa previa) O no tiene su ruta de inversión definida, la garantía se activará por la falta de cualquiera de las dos (2) cosas de manera individual. En tal escenario, <strong>EL CLIENTE tendrá el derecho exclusivo de elegir</strong> entre una de las siguientes dos opciones:</p>
-    <ul>
-      <li><strong>Continuidad sin costo:</strong> Que LA EMPRESA y Mercedes Ríos continúen trabajando con EL CLIENTE, sin ningún cobro adicional, hasta que tenga tanto su empresa formada como su ruta definida; <strong>O</strong></li>
-      <li><strong>Reembolso total:</strong> Solicitar la devolución del <strong>cien por ciento (100%)</strong> del dinero efectivamente pagado a LA EMPRESA en virtud de este Contrato, reembolso que se ejecutará dentro de los diez (10) días hábiles siguientes a la notificación escrita de EL CLIENTE.</li>
-    </ul>
-    <h3>5.2. Garantía de Acompañamiento Ilimitado sobre el Crédito Empresarial:</h3>
-    <p>Las Partes reconocen que la aprobación de líneas de crédito depende de la decisión de analistas e instituciones bancarias externas y no del control unilateral de LA EMPRESA. Por lo tanto, el rechazo bancario o la no obtención de crédito dentro de los primeros noventa (90) días <strong>no constituye causal de reembolso de dinero</strong>, sino que activa automáticamente la <strong>Garantía de Acompañamiento sin Fecha de Salida</strong>: LA EMPRESA se obliga a seguir acompañando a EL CLIENTE, <strong>sin costo adicional y sin fecha límite de vencimiento</strong>, ajustando su perfil y secuencia de solicitudes hasta que su crédito empresarial sea aprobado.</p>
-    <h3>5.3. Condiciones de Elegibilidad de la Garantía ("Hacer tu parte"):</h3>
-    <p>Para que opere cualquiera de las garantías previstas en los numerales 5.1 y 5.2, es requisito indispensable que EL CLIENTE haya cumplido con su parte del proceso, lo cual comprende:</p>
-    <ul>
-      <li><strong>a) Entrega documental en plazo:</strong> Enviar la documentación personal, societaria o bancaria requerida por LA EMPRESA dentro de los plazos acordados en cada sesión (máximo cinco (5) días hábiles desde su solicitud, salvo causa justificada).</li>
-      <li><strong>b) Asistencia y ejecución:</strong> Asistir puntualmente a las sesiones de acompañamiento programadas (o reprogramar con al menos 24 horas de anticipación) y ejecutar las instrucciones paso a paso indicadas en los Movimientos 1, 1.5, 2 y 3.</li>
-      <li><strong>d) Suspensión del cómputo de 90 días:</strong> Cualquier demora en la entrega de documentos por parte de EL CLIENTE, o retrasos administrativos extraordinarios imputables exclusivamente a organismos estatales (Secretaría de Estado o IRS), suspenderá el conteo del plazo de noventa (90) días por el mismo número de días que dure dicho retraso.</li>
-    </ul>
-
-    <h2>CLÁUSULA SEXTA: GASTOS ESTATALES Y DE TERCEROS NO INCLUIDOS</h2>
-    <p>El precio del Contrato cubre íntegramente los honorarios de acompañamiento, mentoría y herramientas de LA EMPRESA. Salvo el sobrecosto de tramitación express cubierto por el bono El Acelerador para los primeros cinco (5) cupos, corren por cuenta exclusiva de EL CLIENTE los costos externos ante terceros, tales como tasas estatales base de radicación de LLC (<em>State Filing Fees</em>), servicio de Agente Registrado (<em>Registered Agent</em>), alquiler de dirección física/comercial en EE. UU. si no reside en el país, depósitos iniciales para apertura o activación de cuentas bancarias y capital destinado a sus propias transacciones o inversiones.</p>
-
-    <h2>CLÁUSULA SÉPTIMA: DECLARACIÓN DE ALCANCE, NO PROMESA DE INGRESOS Y DESCARGO REGULATORIO</h2>
-    <ul>
-      <li><strong>No Promesa de Ingresos ni Rentabilidad:</strong> EL CLIENTE declara comprender y aceptar que LA EMPRESA <strong>no promete ni garantiza cuánto dinero va a ganar, ni un plazo de ingresos, ni un rendimiento financiero esperado</strong>. El programa entrega estructura societaria, acompañamiento de acceso crediticio y definición de ruta de inversión.</li>
-      <li><strong>Naturaleza de Mentoría y Acompañamiento (No Asesoría Legal, Contable ni de Valores):</strong> LA EMPRESA y Mercedes Ríos prestan servicios de educación ejecutiva, mentoría y acompañamiento administrativo paso a paso. LA EMPRESA no es una firma de abogados, firma de contadores públicos certificados (<em>CPA</em>), bróker ni asesor de inversiones registrado ante la <em>Securities and Exchange Commission (SEC)</em> o <em>FINRA</em>. Toda decisión final de inversión en bienes raíces, bolsa u oro es ejecutada de forma autónoma por EL CLIENTE bajo su propio criterio.</li>
-    </ul>
-
-    <h2>CLÁUSULA OCTAVA: PROPIEDAD INTELECTUAL Y CONFIDENCIALIDAD</h2>
-    <p>Todo el material contenido en la <em>Academia Ruta Financiera</em>, <em>El Movimiento 0</em>, <em>La Calculadora de Ruta</em>, <em>La Agenda Privada</em> y las sesiones de <em>Ruta Black</em> es propiedad intelectual exclusiva de LIFEOFNENA LLC. Se concede a EL CLIENTE una licencia de uso estrictamente personal, individual e intransferible. Queda prohibida su reproducción, reventa, distribución o cesión de accesos a terceros.</p>
-
-    <h2>CLÁUSULA NOVENA: LEY APLICABLE Y JURISDICCIÓN</h2>
-    <p>Para todos los efectos legales derivados de la interpretación, cumplimiento o ejecución de este Contrato, las Partes se someten a las leyes del <strong>Estado de Florida, Estados Unidos de América</strong>, lugar de constitución y registro de <strong>LIFEOFNENA LLC</strong>, renunciando a cualquier otro fuero o jurisdicción que pudiera corresponderles por razón de sus domicilios presentes o futuros.</p>
-
-    <p>En señal de expresa conformidad, y tras haber leído íntegramente este documento en idioma español, las Partes firman el presente Contrato en la fecha indicada al pie:</p>
-
-    <p><strong>Fecha de firma:</strong> <span id="doc-sign-date" class="dyn"></span>.</p>
-
-    <table class="sig-table">
-      <tr>
-        <td>
-          <strong>POR LA EMPRESA</strong><br/><br/>
-          <div class="company-signature">Mercedes Ríos</div>
-          <strong>Mercedes Ríos</strong><br/>
-          Titular y Representante Autorizada<br/>
-          <strong>LIFEOFNENA LLC</strong> (Estado de Florida)
-        </td>
-        <td>
-          <strong>POR EL CLIENTE</strong><br/>
-          <span class="hide-in-pdf" style="font-size:0.8rem; color:#4b5563;">Dibuja tu firma aquí con el dedo o mouse:</span>
-          <canvas id="sig-canvas" class="hide-in-pdf" width="320" height="110"></canvas>
-          <img id="sig-preview" class="sig-preview-img" alt="Firma del Cliente" />
-          <div class="hide-in-pdf" style="margin-top:6px;">
-            <button type="button" class="btn btn-secondary" style="padding:4px 10px; font-size:0.75rem;" onclick="clearSignature()">Borrar Firma</button>
-          </div>
-          <strong>Nombre:</strong> <span id="doc-sig-name" class="dyn">[NOMBRE DEL CLIENTE]</span><br/>
-          <strong>ID / Pasaporte:</strong> <span id="doc-sig-id" class="dyn">[NÚMERO ID / PASAPORTE]</span><br/>
-          <strong>País de residencia:</strong> <span id="doc-sig-country" class="dyn">[PAÍS]</span>
-        </td>
-      </tr>
-    </table>
-
-    <div class="audit-box">
-      <strong>CERTIFICADO DE AUDITORÍA Y FIRMA ELECTRÓNICA (ESIGN ACT / UETA COMPLIANT)</strong><br/>
-      ID Único de Documento: <span id="audit-id">Pendiente de firma</span><br/>
-      Dirección IP del Firmante: <span id="audit-ip">Detectando...</span><br/>
-      Fecha y Hora Exacta (UTC): <span id="audit-utc">Pendiente de firma</span><br/>
-      Dispositivo / Navegador: <span id="audit-ua"></span>
-    </div>
-  </div>
-
-  <!-- BOTÓN DE FIRMA Y DESCARGA -->
-  <div id="action-panel" class="panel" style="margin-top: 22px; text-align: center;">
-    <button id="btn-submit" class="btn" style="font-size: 1.05rem; padding: 14px 28px;" onclick="processSignatureAndSend()">
-      ✅ Confirmar Firma Electrónica y Descargar mi Contrato en PDF
-    </button>
-    <div id="final-status" class="status-msg"></div>
-  </div>
-
-  <!-- PANEL POST-FIRMA: PASO AL ONBOARDING + RE-DESCARGA -->
-  <div id="onboarding-panel" class="panel panel-onboarding">
-    <h2>🎉 ¡Contrato Firmado y Registrado Exitosamente!</h2>
-    <p>Tu copia oficial en PDF se ha descargado en tu dispositivo y ha quedado archivada en el sistema de <strong>LIFEOFNENA LLC</strong>.</p>
-    <div style="margin: 14px 0;">
-      <button type="button" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;" onclick="redownloadPDF()">
-        📥 ¿No viste la descarga? Haz clic aquí para descargar tu PDF nuevamente
-      </button>
-    </div>
-    <a id="onboarding-btn-link" href="#" target="_blank" class="btn btn-success" style="display:none; margin-top:8px;">
-      📅 Agendar mi Llamada de Onboarding Ahora
-    </a>
-    <p id="onboarding-whatsapp-msg" style="font-weight:600; color:#15803d; margin-top:10px;">
-      Por favor avísale ahora a nuestro equipo de Soporte por WhatsApp que ya firmaste para programar tu llamada de Onboarding.
-    </p>
-  </div>
+  </section>
 </div>
 
 <script>
-  const MAKE_WEBHOOK_URL = "https://hook.us2.make.com/l5a1jgewhykugo81lm47gd0w2is6rtpf";
-  const DEFAULT_LLC_ADDRESS = "7901 4TH St N Ste 300, Saint Petersburg, Florida, US 33702-4399";
-
-  let clientIP = "No disponible";
-  let hasSigned = false;
-  let webhookEndpoint = MAKE_WEBHOOK_URL;
-  let onboardingUrl = "";
-  let savedPdfWorker = null;
-
-  document.getElementById("cfg-webhook").value = MAKE_WEBHOOK_URL;
-  document.getElementById("cfg-company-address").value = DEFAULT_LLC_ADDRESS;
-
-  fetch("https://api.ipify.org?format=json")
-    .then(r => r.json())
-    .then(d => { clientIP = d.ip; document.getElementById("audit-ip").innerText = clientIP; })
-    .catch(() => { document.getElementById("audit-ip").innerText = clientIP; });
-
-  document.getElementById("audit-ua").innerText = navigator.userAgent;
-
-  const todayStr = new Date().toLocaleDateString("es-ES", {
-    day: "2-digit", month: "long", year: "numeric"
-  });
-  document.getElementById("doc-sign-date").innerText = todayStr;
-
-  const payModeSelect = document.getElementById("cfg-pay-mode");
-  function updatePaymentBoxes() {
-    const pm = payModeSelect.value;
-    document.getElementById("box-opt-b").style.display = pm === "B" ? "block" : "none";
-    document.getElementById("box-opt-c-d2").style.display = pm === "C" ? "block" : "none";
-    document.getElementById("box-opt-c-d3").style.display = pm === "C" ? "block" : "none";
-    document.getElementById("box-opt-d-base").style.display = pm === "D" ? "block" : "none";
-    document.getElementById("box-opt-d-res").style.display = pm === "D" ? "block" : "none";
-    document.getElementById("box-opt-d-bal").style.display = pm === "D" ? "block" : "none";
-    document.getElementById("box-opt-d-date").style.display = pm === "D" ? "block" : "none";
-    syncContract();
+/* ============================================================
+   CONFIGURACIÓN
+   ============================================================ */
+const CFG = {
+  version: "3.0 · 28-nov-2026",
+  supabaseUrl: "https://qmlablexhzpdfhzbjmmp.supabase.co",
+  supabaseKey: "sb_publishable_PWZlDzdtYTPDC4Td-eXKpA_OLYwtuhO", // publishable: pública por diseño; la tabla solo se accede por funciones
+  company: {
+    name: "LIFEOFNENA LLC",
+    address: "7901 4th St N, Ste 300, Saint Petersburg, Florida 33702-4399, Estados Unidos de América",
+    regDate: "9 de febrero de 2024",
+    tracking: "5866550542CC",
+    rep: "Mercedes Ríos"
   }
-  payModeSelect.addEventListener("change", updatePaymentBoxes);
+};
+const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: false } });
+const METODO = { tarjeta:"tarjeta de crédito o débito mediante enlace de pago seguro", transferencia:"transferencia bancaria", zelle:"Zelle", paypal:"PayPal", otro:"el medio acordado con LA EMPRESA" };
 
-  function updateReservaSaldo() {
-    const baseTicket = parseFloat(document.getElementById("cfg-d-base").value) || 2000;
-    const resVal = parseFloat(document.getElementById("cfg-d-res").value) || 0;
-    const balVal = Math.max(0, baseTicket - resVal);
-    document.getElementById("cfg-d-bal").value = balVal.toFixed(2);
-    syncContract();
+/* ============================================================
+   UTILIDADES
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "$" + Number(n).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2}) + " USD";
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+function fdate(iso){ if(!iso) return ""; const [y,m,d]=String(iso).slice(0,10).split("-").map(Number); return `${d} de ${MESES[m-1]} de ${y}`; }
+function todayISO(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
+function show(id){ ["view-loading","view-invalid","view-signed","view-client"].forEach(v=>$(v).classList.toggle("hidden",v!==id)); }
+
+function words(n){
+  const U=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve"];
+  const D=["","","","treinta","cuarenta","cincuenta","sesenta","setenta","ochenta","noventa"];
+  const C=["","ciento","doscientos","trescientos","cuatrocientos","quinientos","seiscientos","setecientos","ochocientos","novecientos"];
+  function lt100(x){ if(x<30) return U[x]; const d=Math.floor(x/10), u=x%10; return D[d]+(u?" y "+U[u]:""); }
+  function lt1000(x){ if(x===100) return "cien"; const c=Math.floor(x/100), r=x%100; return (c?C[c]+(r?" ":""):"")+(r?lt100(r):""); }
+  if(n===0) return "cero";
+  const miles=Math.floor(n/1000), r=n%1000; let out="";
+  if(miles) out = (miles===1?"mil":lt1000(miles).replace(/uno$/,"un")+" mil");
+  if(r) out += (out?" ":"") + lt1000(r);
+  return out;
+}
+function moneyLong(n){
+  const ent=Math.floor(n), cts=Math.round((n-ent)*100);
+  let w = words(ent).replace(/veintiuno$/,"veintiún").replace(/uno$/,"un");
+  w = w.charAt(0).toUpperCase()+w.slice(1);
+  return `${money(n)} (${w} dólares de los Estados Unidos de América${cts?` con ${cts}/100`:""})`;
+}
+async function sha256(str){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function metodoKey(m){ m=(m||"").toLowerCase(); if(!m||m.includes("tarjeta")) return "tarjeta"; if(m.includes("transfer")) return "transferencia"; if(m.includes("zelle")) return "zelle"; if(m.includes("paypal")) return "paypal"; return "otro"; }
+
+/* ============================================================
+   TÉRMINOS (desde el registro de Supabase, que llena GHL)
+   ============================================================ */
+function buildTerms(r){
+  const t = { met:metodoKey(r.metodo), paid:Number(r.monto_cobrado||0)>0, fund:!!r.fundador, an:!!r.bono_analizador, ac:!!r.bono_acelerador,
+              payLink:r.link_pago||"", plan:r.plan||"" };
+  const vt = Number(r.valor_total||0);
+  if(/^U\d+$/.test(t.plan)){
+    t.kind="unico"; t.total=vt||Number(t.plan.slice(1)); t.today=t.total; t.label=`Pago único de ${money(t.total)}`;
+  } else if(t.plan==="C2"||t.plan==="C3"){
+    t.kind="cuotas"; t.n=t.plan==="C2"?2:3;
+    const std = t.n===2?1297:897;
+    t.cuota = (!vt || [2500,3000,std*t.n].includes(vt)) ? std : Math.round(vt/t.n*100)/100;
+    if(t.cuota!==std) t.payLink="";
+    t.total=t.cuota*t.n; t.today=t.cuota; t.label=`${t.n} cuotas mensuales de ${money(t.cuota)}`;
+  } else if(/^R\d+$/.test(t.plan)){
+    t.kind="reserva"; t.res=Number(r.monto_reserva||t.plan.slice(1)); t.total=vt||2500; t.bal=Math.max(0,t.total-t.res);
+    t.today=t.res; t.vence=r.saldo_vence||""; t.label=`Reserva de ${money(t.res)} + saldo de ${money(t.bal)}`;
+  } else return null;
+  return t;
+}
+
+/* ============================================================
+   TEXTO DEL CONTRATO
+   ============================================================ */
+function contractHTML(t, c, meta){
+  const C = CFG.company;
+  const d = (v, ph) => `<span class="dyn">${esc(v || ph)}</span>`;
+
+  let pago = "";
+  if(t.kind==="unico"){
+    pago = `<p><strong>Modalidad: Pago único.</strong> Un (1) solo pago de ${d(moneyLong(t.total))} mediante ${esc(METODO[t.met])}.</p>`;
+  } else if(t.kind==="cuotas"){
+    const auto = t.met==="tarjeta";
+    pago = `<p><strong>Modalidad: Plan de ${t.n===2?"dos (2)":"tres (3)"} cuotas mensuales</strong> de ${d(money(t.cuota))} cada una, por un total de ${d(moneyLong(t.total))}, mediante ${esc(METODO[t.met])}:</p>
+      <ul><li>Primera cuota: ${money(t.cuota)}, al formalizar la inscripción.</li>
+      <li>Segunda cuota: ${money(t.cuota)}, un (1) mes después del primer pago.</li>
+      ${t.n===3?`<li>Tercera cuota: ${money(t.cuota)}, dos (2) meses después del primer pago.</li>`:""}</ul>
+      ${auto?`<p>EL CLIENTE autoriza que las cuotas se cobren automáticamente cada mes al mismo medio de pago, hasta completar el número de cuotas pactado; el plan termina solo con el cobro de la última cuota.</p>`:""}`;
+  } else {
+    pago = `<p><strong>Modalidad: Reserva de cupo y saldo.</strong> Sobre un precio total de ${d(moneyLong(t.total))}, EL CLIENTE abona ${d(money(t.res))} como reserva de cupo y paga el saldo de ${d(money(t.bal))} ${t.vence?`a más tardar el ${d(fdate(t.vence))}`:"en la fecha acordada con LA EMPRESA"}.</p>
+      <p>La reserva asegura el precio y los bonos vigentes a la fecha de este Contrato. El Programa, el Onboarding y el conteo de los noventa (90) días comienzan cuando se completa el pago acordado.</p>`;
   }
 
-  [
-    "cfg-company-address", "cfg-b1", "cfg-b2", "cfg-b3",
-    "cfg-b-date2", "cfg-c-date2", "cfg-c-date3",
-    "cfg-d-res", "cfg-d-bal", "cfg-d-date"
-  ].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener("input", syncContract);
-      el.addEventListener("change", syncContract);
+  const bonosAR = [];
+  if(t.an) bonosAR.push(`<li><strong>El Analizador de Propiedades:</strong> la hoja con la que Mercedes Ríos evalúa si una propiedad vale la pena antes de ofertar, lista para usar con el caso de EL CLIENTE, más la grabación de ella llenándola con una propiedad real.</li>`);
+  if(t.ac) bonosAR.push(`<li><strong>El Acelerador — vía express:</strong> LA EMPRESA cubre los recargos por tramitación acelerada de la LLC, el EIN y, cuando exista vía de agilización, el ITIN de EL CLIENTE, para que arranque sin esperar semanas.</li>`);
+
+  return `
+  <div class="doc-head">
+    <div class="co">${esc(C.name)}</div>
+    <div class="meta">Contrato N.º <span id="doc-id">${esc(meta.id || "se asigna al firmar")}</span><br/>Versión ${esc(CFG.version)}</div>
+  </div>
+
+  <h1>Contrato de prestación de servicios de acompañamiento y mentoría<br/>«Ruta 90 · Money Credit»</h1>
+  <p class="sub">Firmado electrónicamente en la fecha indicada al pie</p>
+
+  <p><strong>LA EMPRESA:</strong> <strong>${esc(C.name)}</strong>, compañía de responsabilidad limitada organizada bajo las leyes del Estado de Florida, Estados Unidos de América, registrada el ${esc(C.regDate)} ante el Departamento de Estado de Florida (<em>Certificate of Status Tracking Number</em> ${esc(C.tracking)}), con domicilio en ${esc(C.address)}, representada por su titular, <strong>${esc(C.rep)}</strong> (en adelante, <strong>"LA EMPRESA"</strong>).</p>
+
+  <p><strong>EL CLIENTE:</strong> ${d(c.n,"[NOMBRE COMPLETO]")}, mayor de edad, identificado(a) con ${d(c.dt,"[TIPO DE DOCUMENTO]")} número ${d(c.di,"[NÚMERO]")}, con domicilio en ${d(c.ad,"[DOMICILIO]")}, ${d(c.co,"[PAÍS]")}, y correo electrónico ${d(c.e,"[CORREO]")} (en adelante, <strong>"EL CLIENTE"</strong>).</p>
+
+  <h2>Declaraciones</h2>
+  <p>EL CLIENTE declara que en su llamada de admisión se le explicó qué incluye el Programa, su precio y sus condiciones; que recibió este Contrato en español y pudo leerlo completo antes de firmarlo; y que nadie le prometió montos de ingresos, rentabilidades ni sumas de crédito.</p>
+
+  <h2>Cláusula Primera: Objeto</h2>
+  <p>LA EMPRESA acompaña a EL CLIENTE, paso a paso y junto con él, durante noventa (90) días en el programa «Ruta 90 · Money Credit», ejecutado personalmente por Mercedes Ríos y su equipo, para estructurar (o auditar) su empresa en Estados Unidos, activar su perfil bancario comercial, acceder a crédito empresarial que no dependa de sus ahorros y definir su ruta de inversión.</p>
+
+  <h2>Cláusula Segunda: Lo que recibe EL CLIENTE</h2>
+  <p><strong>2.1. Movimiento 1 · Tu Empresa.</strong> Si EL CLIENTE no tiene empresa: definir juntos el estado más conveniente, formar su LLC, obtener su EIN y, si no tiene SSN ni ITIN, tramitar su ITIN. Si ya la tiene: auditar la entidad (estado, EIN, <em>Operating Agreement</em> y estructura) y corregir lo que la frena ante un banco.</p>
+  <p><strong>2.2. Movimiento 1.5 · Tu Activación.</strong> Abrir la cuenta bancaria de negocio y construir el historial que un banco necesita ver: si EL CLIENTE ya factura, llevar esos ingresos a su empresa de forma ordenada; si todavía no factura, lograr la primera venta real de su empresa. Todo movimiento debe ser una operación real, con personas reales y documentable.</p>
+  <p><strong>2.3. Movimiento 2 · Tu Crédito.</strong> Activar el crédito empresarial de EL CLIENTE: con qué bancos y proveedores aplicar y en qué orden, decidido sobre su perfil. Incluye, cuando aplique, monitoreo de los tres burós y plan de construcción de su crédito personal. La aprobación y el monto los decide cada institución financiera.</p>
+  <p><strong>2.4. Movimiento 3 · Tu Portafolio.</strong> Definir juntos la ruta de inversión de EL CLIENTE (bienes raíces, bolsa u oro) según su perfil de riesgo, su tiempo y su capital o crédito, y acompañar su primer paso.</p>
+  <p><strong>2.5. Sesión de casos semanal</strong>, exclusiva para clientes de Ruta 90, donde Mercedes Ríos resuelve casos reales del grupo.</p>
+  <p><strong>2.6. Sesiones uno a uno</strong> para lo personal de cada Movimiento, atendidas en el orden en que los clientes ingresan al Programa.</p>
+  <p><strong>2.7. La Calculadora de Ruta</strong>, para comparar cómo se comporta el mismo capital, y con qué riesgo, en bienes raíces, bolsa u oro antes de mover un peso.</p>
+
+  <h2>Cláusula Tercera: Bonos</h2>
+  <p><strong>3.1. Incluidos:</strong></p>
+  <ul>
+    <li><strong>Academia Ruta Financiera:</strong> el entrenamiento completo grabado (LLC, crédito en Estados Unidos y rutas de inversión), disponible desde el primer día, con acceso ${t.fund?"<strong>de por vida</strong> por ser fundador":"por <strong>doce (12) meses</strong>"}.</li>
+    <li><strong>Claridad Fiscal:</strong> masterclass grabada con un contador especializado en LLC de extranjeros y la lista de contactos verificados (contador y abogado de inmigración) que usa Mercedes Ríos.</li>
+    <li><strong>Membresía Ruta Black por doce (12) meses:</strong> reunión en vivo cada semana, biblioteca de clases grabadas y espacio de preguntas.</li>
+  </ul>
+  <p><strong>3.2. Bonos de acción rápida</strong> por haberse inscrito dentro de su ventana:</p>
+  ${bonosAR.length ? `<ul>${bonosAR.join("")}</ul>` : `<p>No aplican a esta inscripción.</p>`}
+  ${t.fund ? `<p><strong>3.3. Fundador.</strong> EL CLIENTE entra como fundador: Academia de por vida y, al terminar sus doce (12) meses incluidos de Ruta Black, la opción de seguir al precio de fundador.</p>` : ""}
+
+  <h2>Cláusula Cuarta: Precio y forma de pago</h2>
+  <table class="terms">
+    <tr><td>Precio total</td><td>${d(moneyLong(t.total))}</td></tr>
+    <tr><td>Modalidad</td><td>${esc(t.label)}</td></tr>
+    <tr><td>Medio de pago</td><td>${esc(METODO[t.met])}</td></tr>
+    <tr><td>Pago para inscribirse</td><td>${money(t.today)} ${t.paid?"(ya recibido)":"(se realiza al firmar este Contrato)"}</td></tr>
+  </table>
+  ${pago}
+  ${t.kind!=="unico" ? `<p><strong>Atrasos.</strong> Si un pago se atrasa más de cinco (5) días, LA EMPRESA puede pausar las sesiones y los accesos hasta que se regularice, y la garantía queda en suspenso mientras tanto.</p>` : ""}
+
+  <h2>Cláusula Quinta: Duración</h2>
+  <p>Los noventa (90) días se cuentan desde la sesión de <em>Onboarding</em> de EL CLIENTE. Si EL CLIENTE demora en entregar documentos, o un organismo público (Secretaría de Estado, IRS) se retrasa por causas ajenas a LA EMPRESA, el conteo se pausa por los mismos días. La Academia y Ruta Black se habilitan desde la inscripción, por los plazos de la Cláusula Tercera.</p>
+
+  <h2>Cláusula Sexta: Hacer tu parte</h2>
+  <p>Para que el Programa y la garantía funcionen, EL CLIENTE se compromete a:</p>
+  <ol type="a">
+    <li>Enviar los documentos que se le pidan dentro de los cinco (5) días hábiles siguientes.</li>
+    <li>Asistir a sus sesiones o reprogramarlas con al menos veinticuatro (24) horas de anticipación.</li>
+    <li>Ejecutar las acciones acordadas en cada sesión.</li>
+    <li>Dar información verdadera y no realizar operaciones simuladas ni documentos alterados ante bancos u organismos públicos.</li>
+  </ol>
+
+  <h2>Cláusula Séptima: Garantía</h2>
+  <p><strong>7.1. Tu empresa o tu ruta.</strong> Si a los noventa (90) días, habiendo hecho su parte, EL CLIENTE no tiene su empresa formada (o auditada y corregida, si ya la tenía) <strong>o</strong> no tiene su ruta de inversión definida, <strong>EL CLIENTE elige</strong>: que LA EMPRESA siga trabajando con él sin costo hasta lograrlo, <strong>o</strong> el reembolso del cien por ciento (100%) de lo que pagó, en un plazo de diez (10) días hábiles desde su solicitud por escrito.</p>
+  <p><strong>7.2. Tu crédito.</strong> La aprobación de crédito la decide un banco, no LA EMPRESA. Por eso, si el crédito no sale dentro de los noventa (90) días, no hay reembolso: LA EMPRESA sigue acompañando a EL CLIENTE <strong>sin costo y sin fecha límite</strong>, ajustando su perfil y la secuencia de solicitudes, hasta que su crédito empresarial sea aprobado.</p>
+  <p><strong>No te lo prometo, te lo firmo.</strong></p>
+
+  <h2>Cláusula Octava: Reembolsos</h2>
+  <ol type="a">
+    <li>El reembolso procede únicamente en el caso de la Cláusula 7.1.</li>
+    <li>Aplica cuando EL CLIENTE ha pagado al menos una (1) cuota completa de su plan o el pago único de su inscripción, y se calcula sobre el total efectivamente pagado.</li>
+    <li>Los montos abonados como reserva de cupo no son reembolsables mientras no completen, como mínimo, el valor de una (1) cuota (${money(897)}).</li>
+    <li>Antes de abrir una disputa o contracargo con su banco, EL CLIENTE escribe a LA EMPRESA para resolverlo directamente.</li>
+  </ol>
+
+  <h2>Cláusula Novena: Lo que el Programa no es</h2>
+  <p>LA EMPRESA no promete cuánto dinero ganará EL CLIENTE ni en qué plazo; los resultados de otros clientes no garantizan los suyos. Mercedes Ríos educa y acompaña: no es abogada, contadora, asesora migratoria ni asesora de inversiones registrada. Cuando un tema lo requiere, conecta a EL CLIENTE con un profesional. Cada decisión de inversión o de uso del crédito la toma EL CLIENTE.</p>
+
+  <h2>Cláusula Décima: Materiales y confidencialidad</h2>
+  <p>La Academia, Claridad Fiscal, la Calculadora, el Analizador, las sesiones y Ruta Black son propiedad de ${esc(C.name)} y son de uso personal de EL CLIENTE: no se comparten accesos ni se graban o revenden. Lo que EL CLIENTE conozca de los casos de otros clientes en las sesiones grupales es confidencial.</p>
+
+  <h2>Cláusula Undécima: Firma electrónica y comunicaciones</h2>
+  <p>Las Partes firman este Contrato electrónicamente, con la misma validez que una firma en papel. Se adjunta un registro de la firma (N.º de documento, huella SHA-256 del texto, fecha y hora, IP y dispositivo) y EL CLIENTE recibe su copia en PDF. Las comunicaciones del Programa se hacen por correo electrónico y WhatsApp.</p>
+
+  <h2>Cláusula Duodécima: Ley aplicable</h2>
+  <p>Este Contrato se rige por las leyes del <strong>Estado de Florida, Estados Unidos de América</strong>, donde está registrada ${esc(C.name)}.</p>
+
+  <p style="margin-top:16px">En señal de conformidad, tras haberlo leído completo en español, las Partes firman electrónicamente.</p>
+  <p><strong>Fecha de firma:</strong> <span id="doc-date">${esc(meta.date || fdate(todayISO()))}</span></p>
+
+  <table class="sig-table">
+    <tr>
+      <td><strong>POR LA EMPRESA</strong>
+        <div class="sig-co">Mercedes Ríos</div>
+        <strong>${esc(C.rep)}</strong><br/>Titular y representante autorizada<br/>${esc(C.name)} (Florida, EE. UU.)</td>
+      <td><strong>POR EL CLIENTE</strong>
+        ${meta.sig ? `<div class="sig-img"><img src="${meta.sig}" alt="Firma"/></div>` : `<div class="sig-empty">Pendiente de firma</div>`}
+        <strong>${esc(c.n || "[NOMBRE COMPLETO]")}</strong><br/>${esc(c.dt||"Documento")}: ${esc(c.di || "—")}<br/>${esc(c.co || "")}</td>
+    </tr>
+  </table>
+
+  <div class="audit" id="audit">
+    <b>REGISTRO DE FIRMA ELECTRÓNICA</b><br/>
+    Documento: ${esc(meta.id || "—")} · Versión ${esc(CFG.version)}<br/>
+    Huella SHA-256 del texto firmado: ${esc(meta.hash || "—")}<br/>
+    Firmado: ${esc(meta.utc || "—")} (UTC) · Zona horaria del firmante: ${esc(meta.tz || "—")}<br/>
+    Correo: ${esc(c.e || "—")} · IP: registrada en el servidor de LIFEOFNENA LLC<br/>
+    Consentimientos: lectura íntegra ✓ · firma electrónica ✓ · nombre escrito: «${esc(meta.typed || "—")}»<br/>
+    Dispositivo: ${esc(meta.ua || "—")}
+  </div>`;
+}
+
+/* ============================================================
+   FIRMA (canvas con soporte HiDPI)
+   ============================================================ */
+const Sig = {
+  c:null, ctx:null, drawing:false, has:false, last:null,
+  init(){
+    this.c=$("sig-canvas"); this.ctx=this.c.getContext("2d"); this.resize();
+    window.addEventListener("resize",()=>{ if(!this.has) this.resize(); });
+    const start=e=>{ e.preventDefault(); this.drawing=true; this.last=this.pos(e); this.dot(this.last); };
+    const move=e=>{ if(!this.drawing) return; e.preventDefault(); const p=this.pos(e); this.line(this.last,p); this.last=p; };
+    const end=()=>{ this.drawing=false; };
+    this.c.addEventListener("pointerdown",start); this.c.addEventListener("pointermove",move);
+    window.addEventListener("pointerup",end); this.c.addEventListener("pointerleave",end);
+  },
+  resize(){ const r=this.c.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+    this.c.width=Math.max(1,r.width*dpr); this.c.height=Math.max(1,r.height*dpr);
+    this.ctx.setTransform(dpr,0,0,dpr,0,0); this.ctx.lineCap="round"; this.ctx.lineJoin="round"; this.ctx.strokeStyle="#0f172a"; this.ctx.fillStyle="#0f172a"; this.ctx.lineWidth=2.4; },
+  pos(e){ const r=this.c.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; },
+  dot(p){ this.ctx.beginPath(); this.ctx.arc(p.x,p.y,1.2,0,Math.PI*2); this.ctx.fill(); this.mark(); },
+  line(a,b){ this.ctx.beginPath(); this.ctx.moveTo(a.x,a.y); this.ctx.lineTo(b.x,b.y); this.ctx.stroke(); this.mark(); },
+  mark(){ if(!this.has){ this.has=true; $("sig-ph").style.display="none"; Client.gate(); } },
+  clear(){ this.ctx.clearRect(0,0,this.c.width,this.c.height); this.has=false; $("sig-ph").style.display="flex"; Client.gate(); },
+  png(){
+    const w=this.c.width,h=this.c.height,data=this.ctx.getImageData(0,0,w,h).data; let x0=w,y0=h,x1=0,y1=0;
+    for(let y=0;y<h;y++) for(let x=0;x<w;x++) if(data[(y*w+x)*4+3]>0){ if(x<x0)x0=x; if(y<y0)y0=y; if(x>x1)x1=x; if(y>y1)y1=y; }
+    if(x1<=x0) return this.c.toDataURL("image/png");
+    const pad=12, cw=x1-x0+pad*2, ch=y1-y0+pad*2, o=document.createElement("canvas"); o.width=cw; o.height=ch;
+    o.getContext("2d").drawImage(this.c,x0-pad,y0-pad,cw,ch,0,0,cw,ch); return o.toDataURL("image/png");
+  }
+};
+
+/* ============================================================
+   CLIENTE
+   ============================================================ */
+const Client = {
+  r:null, t:null, pdf:null, file:"",
+  data(){ return { n:$("c-n").value.trim(), dt:$("c-dt").value, di:$("c-di").value.trim(), ad:$("c-ad").value.trim(),
+                   co:$("c-co").value.trim(), e:$("c-e").value.trim(), t:$("c-t").value.trim() }; },
+  start(r,t){
+    this.r=r; this.t=t; show("view-client");
+    $("c-n").value=r.nombre||""; $("c-e").value=r.email||""; $("c-t").value=r.telefono||"";
+    $("c-ad").value=r.direccion||""; $("c-co").value=r.pais||"";
+    const first=(r.nombre||"").split(" ")[0]; if(first) $("c-title").textContent=`${first}, este es tu contrato Ruta 90`;
+    const rows=[["Programa","Ruta 90 · Money Credit (90 días)"],["Precio total",money(t.total)],["Modalidad",t.label],
+                ["Pago para inscribirte",money(t.today)+(t.paid?" · recibido":" · al firmar")]];
+    if(t.kind==="reserva"&&t.vence) rows.push(["Saldo vence",fdate(t.vence)]);
+    const b=["Academia Ruta Financiera"+(t.fund?" (de por vida)":""),"Claridad Fiscal","Ruta Black 12 meses"];
+    if(t.an) b.push("Analizador de Propiedades"); if(t.ac) b.push("El Acelerador");
+    $("c-summary").innerHTML=rows.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")
+      +`<dt>Incluye</dt><dd>${b.map(x=>`<span class="pill">${esc(x)}</span>`).join("")}</dd>`;
+    ["c-n","c-dt","c-di","c-ad","c-co","c-e","c-t"].forEach(id=>$(id).addEventListener("input",()=>{ this.render(); this.gate(); }));
+    $("c-dt").addEventListener("change",()=>this.render());
+    this.render(); Sig.init();
+  },
+  render(meta={}){ $("contract").innerHTML=contractHTML(this.t,this.data(),meta); },
+  validData(){ const c=this.data(); return c.n.split(/\s+/).length>=2 && c.di.length>=4 && c.ad.length>=6 && c.co.length>=2 && /^\S+@\S+\.\S+$/.test(c.e); },
+  toContract(){
+    if(!this.validData()){ $("c-data-msg").className="msg err"; $("c-data-msg").textContent="Completa nombre y apellido, documento, domicilio, país y un correo válido."; return; }
+    $("c-data-msg").textContent=""; $("st1").className="done"; $("st2").className="on";
+    document.querySelector(".paper").scrollIntoView({behavior:"smooth"});
+    this.gate();
+  },
+  norm(s){ return s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim().toLowerCase(); },
+  gate(){
+    if(!this.t) return;
+    const ok = this.validData() && $("k-read").checked && $("k-esign").checked && Sig.has && this.norm($("k-name").value)===this.norm($("c-n").value);
+    $("btn-sign").disabled=!ok;
+    if($("k-read").checked){ $("st2").className="done"; $("st3").className="on"; }
+    const nm=$("k-name").value.trim();
+    $("sign-msg").className="msg err";
+    $("sign-msg").textContent = nm && this.norm(nm)!==this.norm($("c-n").value) ? "El nombre escrito debe coincidir con el nombre del contrato." : (!this.validData() && $("k-read").checked ? "Completa tus datos en el paso 1." : "");
+  },
+  async sign(){
+    const btn=$("btn-sign"), msg=$("sign-msg"); btn.disabled=true; msg.className="msg info"; msg.textContent="Sellando y generando tu PDF…";
+    const c=this.data(), r=this.r, now=new Date();
+    const id="R90-"+todayISO().replace(/-/g,"").slice(2)+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
+    const base={ id, date:fdate(todayISO()), utc:now.toISOString().replace("T"," ").slice(0,19), tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"",
+                 ua:navigator.userAgent, typed:$("k-name").value.trim() };
+    this.render({id, date:base.date});
+    const tmp=$("contract").cloneNode(true); tmp.querySelector("#audit")?.remove(); tmp.querySelector(".sig-table")?.remove();
+    const hash=await sha256(tmp.innerText.replace(/\s+/g," ").trim());
+    const meta={...base, hash, sig:Sig.png()};
+    this.render(meta);
+    const el=$("contract"); el.classList.add("pdf");
+    this.file=`Contrato_Ruta90_${c.n.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"_")}_${id}.pdf`;
+    try{
+      const stage=el.cloneNode(true); stage.removeAttribute("id"); stage.classList.add("pdf");
+      stage.style.cssText="width:680px;padding:0;margin:0";
+      const PW=680;
+      const pdf = await html2pdf().set({
+        margin:[14,14,16,14], filename:this.file, image:{type:"jpeg",quality:0.86},
+        html2canvas:{scale:1.7,useCORS:true,scrollX:0,scrollY:0,width:PW,windowWidth:PW,backgroundColor:"#fffdf8"},
+        jsPDF:{unit:"mm",format:"letter",orientation:"portrait"},
+        pagebreak:{mode:["css","legacy"],avoid:["h2","h3","li","p",".box",".terms",".sig-table",".audit"]}
+      }).from(stage).toPdf().get("pdf");
+      const pages=pdf.internal.getNumberOfPages(), W=pdf.internal.pageSize.getWidth(), H=pdf.internal.pageSize.getHeight();
+      for(let i=1;i<=pages;i++){ pdf.setPage(i); pdf.setFontSize(7); pdf.setTextColor(120);
+        pdf.text(`Contrato ${id} · SHA-256 ${hash.slice(0,16)}…`,14,H-7); pdf.text(`Página ${i} de ${pages}`,W-14,H-7,{align:"right"}); }
+      this.pdf=pdf;
+      pdf.save(this.file);
+      msg.textContent="Guardando tu copia firmada…";
+      // 1) copia en Supabase Storage
+      const path=`${r.contact_id}/${(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2))}.pdf`;
+      const up=await sb.storage.from("contratos").upload(path, pdf.output("blob"), {contentType:"application/pdf", upsert:false});
+      if(up.error) throw up.error;
+      // 2) registro de la firma (IP y hora los toma el servidor; avisa a GHL)
+      const {data,error}=await sb.rpc("contrato_firmar",{p:{
+        contact_id:r.contact_id, numero:id, pdf_path:path, hash, version:CFG.version, ua:base.ua, tz:base.tz, nombre_escrito:base.typed,
+        nombre:c.n, doc_tipo:c.dt, doc_num:c.di, direccion:c.ad, pais:c.co, email:c.e, telefono:c.t }});
+      if(error) throw error;
+      this.done(id, data||{});
+    }catch(err){
+      console.error(err); msg.className="msg err";
+      msg.textContent="Tu PDF se descargó, pero no se pudo registrar la firma ("+(err.message||"error de conexión")+"). Inténtalo de nuevo o envíale el PDF a tu asesora por WhatsApp.";
+      btn.disabled=false;
+    }finally{ el.classList.remove("pdf"); }
+  },
+  done(id, res){
+    $("c-sign").classList.add("hidden"); $("c-data").classList.add("hidden"); $("c-done").classList.remove("hidden");
+    $("st3").className="done"; $("done-id").textContent=id;
+    const t=this.t, link=res.link_pago||"";
+    if(!t.paid && t.met==="tarjeta" && link){
+      $("done-pay").classList.remove("hidden"); $("done-pay-btn").href=link;
+      $("done-pay-btn").textContent=`Pagar ${money(t.today)} ahora`;
+      $("done-pay-note").textContent = t.kind==="cuotas" ? "Las siguientes cuotas se cobran solas cada mes en tu misma tarjeta." : "Pago seguro procesado por Stripe.";
+    } else if(!t.paid){
+      $("done-pay").classList.remove("hidden"); $("done-pay-btn").classList.add("hidden");
+      $("done-pay-note").textContent=`Tu asesora te enviará los datos para pagar ${money(t.today)}.`;
     }
-  });
+    $("c-done").scrollIntoView({behavior:"smooth"});
+  },
+  redownload(){ if(this.pdf) this.pdf.save(this.file); }
+};
 
-  const urlParams = new URLSearchParams(window.location.search);
-  const encodedCfg = urlParams.get("cfg");
-
-  if (encodedCfg) {
-    try {
-      const d = JSON.parse(decodeURIComponent(escape(atob(encodedCfg))));
-      document.getElementById("cfg-company-address").value = d.addr || DEFAULT_LLC_ADDRESS;
-      document.getElementById("cli-name").value = d.n || "";
-      document.getElementById("cli-id").value = d.id || "";
-      document.getElementById("cli-address").value = d.ca || "";
-      document.getElementById("cli-country").value = d.co || "";
-      document.getElementById("cli-email").value = d.em || "";
-
-      document.getElementById("edit-name").value = d.n || "";
-      document.getElementById("edit-id").value = d.id || "";
-      document.getElementById("edit-address").value = d.ca || "";
-      document.getElementById("edit-country").value = d.co || "";
-      document.getElementById("edit-email").value = d.em || "";
-
-      document.getElementById("cfg-b1").checked = !!d.b1;
-      document.getElementById("cfg-b2").checked = !!d.b2;
-      document.getElementById("cfg-b3").checked = !!d.b3;
-      document.getElementById("cfg-pay-mode").value = d.pm || "A";
-
-      document.getElementById("cfg-b-date2").value = d.bd2 || "";
-      document.getElementById("cfg-c-date2").value = d.cd2 || "";
-      document.getElementById("cfg-c-date3").value = d.cd3 || "";
-      if (d.dbase) document.getElementById("cfg-d-base").value = d.dbase;
-      document.getElementById("cfg-d-res").value = d.dres || "500.00";
-      document.getElementById("cfg-d-bal").value = d.dbal || "1500.00";
-      document.getElementById("cfg-d-date").value = d.ddate || "";
-
-      if (d.wh) webhookEndpoint = d.wh;
-      onboardingUrl = d.ob || "";
-
-      document.getElementById("admin-panel").style.display = "none";
-      document.getElementById("client-welcome-bar").style.display = "block";
-    } catch (e) {
-      console.error("Error leyendo parámetros del enlace:", e);
-    }
+/* ============================================================
+   ARRANQUE
+   ============================================================ */
+(async function boot(){
+  const q=new URLSearchParams(location.search);
+  if(q.has("cfg")) return;                 // enlaces de la v1: redirigidos arriba
+  const cid=(q.get("c")||"").trim();
+  if(!cid){ show("view-invalid"); return; }
+  const {data, error}=await sb.rpc("contrato_get",{p_cid:cid});
+  if(error||!data){ show("view-invalid"); return; }
+  if(data.estado==="firmado"){
+    show("view-signed"); $("sg-num").textContent=data.numero||""; $("sg-date").textContent=fdate(data.firmado_at);
+    $("sg-pdf").href=data.pdf_url||"#"; return;
   }
-
-  function toggleClientEdit() {
-    const box = document.getElementById("client-edit-box");
-    box.style.display = box.style.display === "none" ? "grid" : "none";
-  }
-
-  function syncFromClientEdit() {
-    document.getElementById("cli-name").value = document.getElementById("edit-name").value;
-    document.getElementById("cli-id").value = document.getElementById("edit-id").value;
-    document.getElementById("cli-address").value = document.getElementById("edit-address").value;
-    document.getElementById("cli-country").value = document.getElementById("edit-country").value;
-    document.getElementById("cli-email").value = document.getElementById("edit-email").value;
-    syncContract();
-  }
-
-  function formatPriceText(amount) {
-    const num = Math.round(amount * 100) / 100;
-    if (num === 2000) return "$2,000.00 USD (Dos mil dólares de los Estados Unidos de América)";
-    if (num === 1500) return "$1,500.00 USD (Mil quinientos dólares de los Estados Unidos de América)";
-    if (num === 2100) return "$2,100.00 USD (Dos mil cien dólares de los Estados Unidos de América)";
-    return `$${num.toFixed(2)} USD (Dólares de los Estados Unidos de América)`;
-  }
-
-  function syncContract() {
-    document.getElementById("doc-company-address").innerText =
-      document.getElementById("cfg-company-address").value.trim() || DEFAULT_LLC_ADDRESS;
-
-    document.getElementById("doc-b1").innerHTML = document.getElementById("cfg-b1").checked ? " X " : "&nbsp;&nbsp;&nbsp;";
-    document.getElementById("doc-b2").innerHTML = document.getElementById("cfg-b2").checked ? " X " : "&nbsp;&nbsp;&nbsp;";
-    document.getElementById("doc-b3").innerHTML = document.getElementById("cfg-b3").checked ? " X " : "&nbsp;&nbsp;&nbsp;";
-
-    const pm = document.getElementById("cfg-pay-mode").value;
-    const totalPriceEl = document.getElementById("doc-total-price");
-    const planContainerEl = document.getElementById("doc-single-payment-plan");
-    const moraClauseEl = document.getElementById("doc-mora-clause");
-
-    if (pm === "A") {
-      totalPriceEl.innerText = formatPriceText(2000);
-      planContainerEl.innerHTML = `<strong>Modalidad de Pago Único:</strong> Un (1) solo pago total de <strong><span class="dyn">$2,000.00 USD</span></strong>.`;
-      moraClauseEl.style.display = "none";
-    } else if (pm === "E") {
-      totalPriceEl.innerText = formatPriceText(1500);
-      planContainerEl.innerHTML = `<strong>Modalidad de Pago Único:</strong> Un (1) solo pago total de <strong><span class="dyn">$1,500.00 USD</span></strong>.`;
-      moraClauseEl.style.display = "none";
-    } else if (pm === "B") {
-      const bDate2 = document.getElementById("cfg-b-date2").value || "[FECHA 2DA CUOTA]";
-      totalPriceEl.innerText = formatPriceText(2000);
-      planContainerEl.innerHTML = `<strong>Plan de Dos (2) Cuotas:</strong> Un primer pago inicial de <strong>$1,000.00 USD</strong> y una segunda cuota de <strong>$1,000.00 USD</strong> pagadera a más tardar el día <strong><span class="dyn">${bDate2}</span></strong>.`;
-      moraClauseEl.style.display = "list-item";
-    } else if (pm === "C") {
-      const cDate2 = document.getElementById("cfg-c-date2").value || "[FECHA 2DA CUOTA]";
-      const cDate3 = document.getElementById("cfg-c-date3").value || "[FECHA 3RA CUOTA]";
-      totalPriceEl.innerText = formatPriceText(2100);
-      planContainerEl.innerHTML = `<strong>Plan de Tres (3) Cuotas:</strong> Un primer pago inicial de <strong>$700.00 USD</strong>, una segunda cuota de <strong>$700.00 USD</strong> pagadera a más tardar el día <strong><span class="dyn">${cDate2}</span></strong> y una tercera cuota de <strong>$700.00 USD</strong> pagadera a más tardar el día <strong><span class="dyn">${cDate3}</span></strong>.`;
-      moraClauseEl.style.display = "list-item";
-    } else if (pm === "D") {
-      const dRes = parseFloat(document.getElementById("cfg-d-res").value) || 0;
-      const dBal = parseFloat(document.getElementById("cfg-d-bal").value) || 0;
-      const dDate = document.getElementById("cfg-d-date").value || "[FECHA LÍMITE SALDO]";
-      totalPriceEl.innerText = formatPriceText(dRes + dBal);
-      planContainerEl.innerHTML = `<strong>Reserva de Cupo y Saldo Pendiente:</strong> Un abono inicial en concepto de reserva de cupo por <strong>$<span class="dyn">${dRes.toFixed(2)}</span> USD</strong> y un saldo restante de <strong>$<span class="dyn">${dBal.toFixed(2)}</span> USD</strong> pagadero a más tardar el día <strong><span class="dyn">${dDate}</span></strong>. Queda expresamente establecido que el abono de reserva asegura el cupo y las condiciones comerciales pactadas, iniciando las sesiones de acompañamiento y el cómputo de los noventa (90) días una vez integrado el pago acordado para la activación del programa.`;
-      moraClauseEl.style.display = "list-item";
-    }
-
-    const name = document.getElementById("cli-name").value.trim() || "[NOMBRE DEL CLIENTE]";
-    const id = document.getElementById("cli-id").value.trim() || "[NÚMERO ID / PASAPORTE]";
-    const address = document.getElementById("cli-address").value.trim() || "[DOMICILIO DEL CLIENTE]";
-    const country = document.getElementById("cli-country").value.trim() || "[PAÍS]";
-    const email = document.getElementById("cli-email").value.trim() || "[CORREO ELECTRÓNICO]";
-
-    document.getElementById("doc-cli-name").innerText = name;
-    document.getElementById("doc-sig-name").innerText = name;
-    document.getElementById("doc-cli-id").innerText = id;
-    document.getElementById("doc-sig-id").innerText = id;
-    document.getElementById("doc-cli-address").innerText = address;
-    document.getElementById("doc-sig-country").innerText = country;
-    document.getElementById("doc-cli-email").innerText = email;
-  }
-
-  function generateClientLink() {
-    const n = document.getElementById("cli-name").value.trim();
-    const id = document.getElementById("cli-id").value.trim();
-    const ca = document.getElementById("cli-address").value.trim();
-    const co = document.getElementById("cli-country").value.trim();
-    const em = document.getElementById("cli-email").value.trim();
-    const msgEl = document.getElementById("link-copied-msg");
-
-    if (!n || !id || !ca || !co || !em) {
-      msgEl.style.color = "#dc2626";
-      msgEl.innerText = "⚠️ Completa los 5 datos personales del cliente antes de generar el link.";
-      return;
-    }
-
-    const payload = {
-      addr: document.getElementById("cfg-company-address").value.trim() || DEFAULT_LLC_ADDRESS,
-      n, id, ca, co, em,
-      b1: document.getElementById("cfg-b1").checked ? 1 : 0,
-      b2: document.getElementById("cfg-b2").checked ? 1 : 0,
-      b3: document.getElementById("cfg-b3").checked ? 1 : 0,
-      pm: document.getElementById("cfg-pay-mode").value,
-      bd2: document.getElementById("cfg-b-date2").value,
-      cd2: document.getElementById("cfg-c-date2").value,
-      cd3: document.getElementById("cfg-c-date3").value,
-      dbase: document.getElementById("cfg-d-base").value,
-      dres: document.getElementById("cfg-d-res").value,
-      dbal: document.getElementById("cfg-d-bal").value,
-      ddate: document.getElementById("cfg-d-date").value,
-      wh: document.getElementById("cfg-webhook").value.trim() || MAKE_WEBHOOK_URL,
-      ob: document.getElementById("cfg-onboarding-url").value.trim()
-    };
-
-    const base64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-    const finalUrl = `${window.location.origin}${window.location.pathname}?cfg=${encodeURIComponent(base64)}`;
-    navigator.clipboard.writeText(finalUrl).then(() => {
-      msgEl.style.color = "#15803d";
-      msgEl.innerText = "✅ ¡Link personalizado copiado! Envíalo al cliente por WhatsApp.";
-    });
-  }
-
-  const canvas = document.getElementById("sig-canvas");
-  const ctx = canvas.getContext("2d");
-  let drawing = false;
-  ctx.lineWidth = 2.2;
-  ctx.lineCap = "round";
-  ctx.strokeStyle = "#111827";
-
-  function getPos(e) {
-    const rect = canvas.getBoundingClientRect();
-    const cx = e.touches ? e.touches[0].clientX : e.clientX;
-    const cy = e.touches ? e.touches[0].clientY : e.clientY;
-    return {
-      x: (cx - rect.left) * (canvas.width / rect.width),
-      y: (cy - rect.top) * (canvas.height / rect.height)
-    };
-  }
-  function startDraw(e) { e.preventDefault(); drawing = true; hasSigned = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }
-  function moveDraw(e) { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }
-  function endDraw() { drawing = false; }
-
-  canvas.addEventListener("mousedown", startDraw);
-  canvas.addEventListener("mousemove", moveDraw);
-  window.addEventListener("mouseup", endDraw);
-  canvas.addEventListener("touchstart", startDraw, { passive: false });
-  canvas.addEventListener("touchmove", moveDraw, { passive: false });
-  window.addEventListener("touchend", endDraw);
-
-  function clearSignature() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    hasSigned = false;
-    document.getElementById("sig-preview").src = "";
-  }
-
-  async function redownloadPDF() {
-    if (savedPdfWorker) {
-      await savedPdfWorker.save();
-    }
-  }
-
-  async function processSignatureAndSend() {
-    const name = document.getElementById("cli-name").value.trim();
-    const id = document.getElementById("cli-id").value.trim();
-    const address = document.getElementById("cli-address").value.trim();
-    const country = document.getElementById("cli-country").value.trim();
-    const email = document.getElementById("cli-email").value.trim();
-    const statusEl = document.getElementById("final-status");
-    const btn = document.getElementById("btn-submit");
-
-    if (!name || !id || !address || !country || !email) {
-      statusEl.style.color = "#dc2626";
-      statusEl.innerText = "⚠️ Faltan datos personales del cliente en el contrato.";
-      return;
-    }
-    if (!hasSigned) {
-      statusEl.style.color = "#dc2626";
-      statusEl.innerText = "⚠️ Por favor dibuja tu firma en el recuadro al final del contrato.";
-      return;
-    }
-
-    btn.disabled = true;
-    statusEl.style.color = "#2563eb";
-    statusEl.innerText = "⏳ Sellando certificado legal y generando tu archivo PDF...";
-
-    const docId = "MC-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
-    const utcNow = new Date().toISOString();
-    document.getElementById("audit-id").innerText = docId;
-    document.getElementById("audit-utc").innerText = utcNow;
-
-    const sigDataUrl = canvas.toDataURL("image/png");
-    const sigImg = document.getElementById("sig-preview");
-    sigImg.src = sigDataUrl;
-    sigImg.style.display = "block";
-
-    const contractEl = document.getElementById("contract-document");
-    contractEl.classList.add("pdf-clean");
-
-    const safeFileName = `Contrato_Money_Credit_${name.replace(/[^a-zA-Z0-9]/g, "_")}.pdf`;
-
-    const pdfOptions = {
-      margin: [12, 12, 12, 12],
-      filename: safeFileName,
-      image: { type: "jpeg", quality: 0.96 },
-      html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
-      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-      pagebreak: { mode: ["avoid-all", "css", "legacy"] }
-    };
-
-    try {
-      savedPdfWorker = html2pdf().set(pdfOptions).from(contractEl);
-      const pdfDataUri = await savedPdfWorker.outputPdf("datauristring");
-      await savedPdfWorker.save();
-
-      const pdfBase64Clean = pdfDataUri.split(",")[1];
-      const activeWebhook = webhookEndpoint || document.getElementById("cfg-webhook").value.trim();
-
-      if (activeWebhook && activeWebhook.startsWith("http")) {
-        statusEl.innerText = "⏳ Registrando copia oficial en el servidor...";
-        await fetch(activeWebhook, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            document_id: docId,
-            file_name: safeFileName,
-            signed_at_utc: utcNow,
-            signer_ip: clientIP,
-            client_name: name,
-            client_id: id,
-            client_address: address,
-            client_country: country,
-            client_email: email,
-            payment_option: document.getElementById("cfg-pay-mode").value,
-            b_date2: document.getElementById("cfg-b-date2").value,
-            c_date2: document.getElementById("cfg-c-date2").value,
-            c_date3: document.getElementById("cfg-c-date3").value,
-            reserva_paid: document.getElementById("cfg-d-res").value,
-            reserva_balance: document.getElementById("cfg-d-bal").value,
-            reserva_due_date: document.getElementById("cfg-d-date").value,
-            bonus_ruta_black: document.getElementById("cfg-b1").checked,
-            bonus_agenda_privada: document.getElementById("cfg-b2").checked,
-            bonus_acelerador: document.getElementById("cfg-b3").checked,
-            pdf_base64: pdfBase64Clean
-          })
-        });
-      }
-
-      document.getElementById("action-panel").style.display = "none";
-      document.getElementById("onboarding-panel").style.display = "block";
-
-      const activeObUrl = onboardingUrl || document.getElementById("cfg-onboarding-url").value.trim();
-      if (activeObUrl) {
-        const obBtn = document.getElementById("onboarding-btn-link");
-        obBtn.href = activeObUrl;
-        obBtn.style.display = "inline-block";
-      }
-    } catch (err) {
-      console.error("Error:", err);
-      statusEl.style.color = "#dc2626";
-      statusEl.innerText = "⚠️ Tu contrato se descargó en tu dispositivo, pero hubo un detalle de conexión. Confirma a Soporte por WhatsApp.";
-      btn.disabled = false;
-    } finally {
-      contractEl.classList.remove("pdf-clean");
-      sigImg.style.display = "none";
-    }
-  }
-
-  updatePaymentBoxes();
+  const t=buildTerms(data);
+  if(!t){ show("view-invalid"); $("invalid-reason").textContent="Tu contrato todavía se está preparando. Tu asesora te avisará por WhatsApp apenas esté listo."; return; }
+  Client.start(data,t);
+})();
 </script>
 </body>
 </html>
