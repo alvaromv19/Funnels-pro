@@ -60,8 +60,20 @@ $$;
 
 create or replace function public._date(t text) returns date language plpgsql immutable as $$
 begin
-  if coalesce(trim(t),'') = '' then return null; end if;
+  if public._txt(t) is null then return null; end if;
   return trim(t)::date;
+exception when others then return null;
+end $$;
+
+-- GHL manda "null" (texto) cuando un campo está vacío: se trata como vacío
+create or replace function public._txt(t text) returns text language sql immutable as $$
+  select case when lower(trim(coalesce(t,''))) in ('','null','undefined') then null else trim(t) end
+$$;
+
+create or replace function public._ts(t text) returns timestamptz language plpgsql immutable as $$
+begin
+  if public._txt(t) is null then return null; end if;
+  return trim(t)::timestamptz;
 exception when others then return null;
 end $$;
 
@@ -128,7 +140,7 @@ language plpgsql security definer set search_path=public as $$
 declare
   p jsonb := $1;
   d jsonb := coalesce($1->'customData', $1);
-  cid text := coalesce(nullif(d->>'contact_id',''), nullif(p->>'contact_id',''), nullif(p->>'id',''));
+  cid text := coalesce(_txt(d->>'contact_id'), _txt(p->>'contact_id'), _txt(p->>'id'));
   c public.contratos;
 begin
   if coalesce(d->>'key', p->>'key','') <> _cfg('ghl_key') then
@@ -142,19 +154,21 @@ begin
   end if;
   if not found then c.contact_id := cid; c.estado := 'pendiente'; c.fecha_venta := now(); c.creado_at := now(); end if;
 
-  c.nombre        := coalesce(nullif(d->>'nombre',''), nullif(p->>'full_name',''), c.nombre);
-  c.email         := coalesce(nullif(d->>'email',''), nullif(p->>'email',''), c.email);
-  c.telefono      := coalesce(nullif(d->>'telefono',''), nullif(p->>'phone',''), c.telefono);
-  c.pais          := coalesce(nullif(d->>'pais',''), nullif(p->>'country',''), c.pais);
-  c.direccion     := coalesce(nullif(d->>'direccion',''), nullif(p->>'full_address',''), c.direccion);
-  c.closer        := coalesce(nullif(d->>'closer',''), c.closer);
-  c.modalidad     := coalesce(nullif(d->>'modalidad',''), c.modalidad);
+  c.nombre        := coalesce(_txt(d->>'nombre'), _txt(p->>'full_name'), c.nombre);
+  c.email         := coalesce(_txt(d->>'email'), _txt(p->>'email'), c.email);
+  c.telefono      := coalesce(_txt(d->>'telefono'), _txt(p->>'phone'), c.telefono);
+  c.pais          := coalesce(_txt(d->>'pais'), _txt(p->>'country'), c.pais);
+  c.direccion     := coalesce(_txt(d->>'direccion'), _txt(p->>'full_address'), c.direccion);
+  c.closer        := coalesce(_txt(d->>'closer'), c.closer);
+  c.modalidad     := coalesce(_txt(d->>'modalidad'), c.modalidad);
   c.valor_total   := coalesce(_num(d->>'valor_total'), c.valor_total);
   c.monto_cobrado := coalesce(_num(d->>'monto_cobrado'), c.monto_cobrado);
   c.monto_reserva := coalesce(_num(d->>'monto_reserva'), c.monto_reserva);
-  c.metodo        := coalesce(nullif(d->>'metodo',''), c.metodo);
+  c.metodo        := coalesce(_txt(d->>'metodo'), c.metodo);
   c.saldo_vence   := coalesce(_date(d->>'saldo_vence'), c.saldo_vence);
-  c.acelerador_override := coalesce(nullif(d->>'acelerador',''), c.acelerador_override);
+  c.acelerador_override := coalesce(_txt(d->>'acelerador'), c.acelerador_override);
+  -- fecha real de la venta (opcional): los bonos se calculan con ella, no con la del registro
+  c.fecha_venta   := coalesce(_ts(d->>'fecha_venta'), c.fecha_venta);
   c.actualizado_at := now();
   c := _contrato_calcular(c);
 
@@ -164,7 +178,7 @@ begin
     closer=excluded.closer, modalidad=excluded.modalidad, valor_total=excluded.valor_total, monto_cobrado=excluded.monto_cobrado,
     monto_reserva=excluded.monto_reserva, metodo=excluded.metodo, saldo_vence=excluded.saldo_vence,
     acelerador_override=excluded.acelerador_override, plan=excluded.plan, bono_analizador=excluded.bono_analizador,
-    bono_acelerador=excluded.bono_acelerador, fundador=excluded.fundador, actualizado_at=now();
+    bono_acelerador=excluded.bono_acelerador, fundador=excluded.fundador, fecha_venta=excluded.fecha_venta, actualizado_at=now();
 
   return jsonb_build_object('ok', true, 'estado', 'pendiente', 'plan', c.plan,
     'link', 'https://evo-launch.agency/pages/contrato?c=' || cid);
