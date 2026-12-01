@@ -261,6 +261,15 @@ function buildTerms(r){
     t.cuota = (!vt || [2500,3000,std*t.n].includes(vt)) ? std : Math.round(vt/t.n*100)/100;
     if(t.cuota!==std) t.payLink="";
     t.total=t.cuota*t.n; t.today=t.cuota; t.label=`${t.n} cuotas mensuales de ${money(t.cuota)}`;
+    t.montos=Array(t.n).fill(t.cuota);
+  } else if(t.plan==="C3_700"){
+    // 3 cuotas mensuales de $700 (total $2,100)
+    t.kind="cuotas"; t.n=3; t.cuota=700; t.montos=[700,700,700];
+    t.total=2100; t.today=700; t.label=`3 cuotas mensuales de ${money(700)}`;
+  } else if(t.plan==="P1500"){
+    // primer pago de $1,500 + 2 cuotas mensuales de $500 (total $2,500)
+    t.kind="cuotas"; t.n=3; t.cuota=500; t.montos=[1500,500,500];
+    t.total=2500; t.today=1500; t.label=`${money(1500)} + 2 cuotas mensuales de ${money(500)}`;
   } else if(/^R\d+$/.test(t.plan)){
     t.kind="reserva"; t.res=Number(r.monto_reserva||t.plan.slice(1)); t.total=vt||2500; t.bal=Math.max(0,t.total-t.res);
     t.today=t.res; t.vence=r.saldo_vence||""; t.label=`Reserva de ${money(t.res)} + saldo de ${money(t.bal)}`;
@@ -280,10 +289,14 @@ function contractHTML(t, c, meta){
     pago = `<p><strong>Modalidad: Pago único.</strong> Un (1) solo pago de ${d(moneyLong(t.total))} mediante ${esc(METODO[t.met])}.</p>`;
   } else if(t.kind==="cuotas"){
     const auto = t.met==="tarjeta";
-    pago = `<p><strong>Modalidad: Plan de ${t.n===2?"dos (2)":"tres (3)"} cuotas mensuales</strong> de ${d(money(t.cuota))} cada una, por un total de ${d(moneyLong(t.total))}, mediante ${esc(METODO[t.met])}:</p>
-      <ul><li>Primera cuota: ${money(t.cuota)}, al formalizar la inscripción.</li>
-      <li>Segunda cuota: ${money(t.cuota)}, un (1) mes después del primer pago.</li>
-      ${t.n===3?`<li>Tercera cuota: ${money(t.cuota)}, dos (2) meses después del primer pago.</li>`:""}</ul>
+    const m = t.montos || Array(t.n).fill(t.cuota);
+    const iguales = m.every(x => x === m[0]);
+    pago = (iguales
+      ? `<p><strong>Modalidad: Plan de ${t.n===2?"dos (2)":"tres (3)"} cuotas mensuales</strong> de ${d(money(m[0]))} cada una, por un total de ${d(moneyLong(t.total))}, mediante ${esc(METODO[t.met])}:</p>`
+      : `<p><strong>Modalidad: Plan de ${t.n===2?"dos (2)":"tres (3)"} pagos mensuales</strong>, por un total de ${d(moneyLong(t.total))}, mediante ${esc(METODO[t.met])}:</p>`) + `
+      <ul><li>Primera cuota: ${d(money(m[0]))}, al formalizar la inscripción.</li>
+      <li>Segunda cuota: ${d(money(m[1]))}, un (1) mes después del primer pago.</li>
+      ${t.n===3?`<li>Tercera cuota: ${d(money(m[2]))}, dos (2) meses después del primer pago.</li>`:""}</ul>
       ${auto?`<p>EL CLIENTE autoriza que las cuotas se cobren automáticamente cada mes al mismo medio de pago, hasta completar el número de cuotas pactado; el plan termina solo con el cobro de la última cuota.</p>`:""}`;
   } else {
     pago = `<p><strong>Modalidad: Reserva de cupo y saldo.</strong> Sobre un precio total de ${d(moneyLong(t.total))}, EL CLIENTE abona ${d(money(t.res))} como reserva de cupo y paga el saldo de ${d(money(t.bal))} ${t.vence?`a más tardar el ${d(fdate(t.vence))}`:"en la fecha acordada con LA EMPRESA"}.</p>

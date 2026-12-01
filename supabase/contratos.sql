@@ -23,7 +23,7 @@ create table if not exists public.contratos (
   acelerador_override text,                          -- 'Sí' | 'No' | null (auto)
   fecha_venta       timestamptz not null default now(),
   -- condiciones calculadas
-  plan              text,                            -- U2500 | U3000 | U2000 | Uxxxx | C2 | C3 | R500 | R600 | R700
+  plan              text,                            -- U2500 | U3000 | U2000 | Uxxxx | C2 | C3 | C3_700 | P1500 | R500 | R600 | R700
   bono_analizador   boolean not null default false,
   bono_acelerador   boolean not null default false,
   fundador          boolean not null default false,
@@ -98,6 +98,11 @@ begin
     c.plan := 'U' || coalesce(c.valor_total,0)::int;
   elsif m like '2%cuota%' then
     c.plan := 'C2';
+  elsif m like '3%cuota%' and coalesce(c.valor_total,0) = 2100 then
+    c.plan := 'C3_700';                                   -- 3 × $700
+  elsif (m like '3%cuota%' and coalesce(c.valor_total,0) = 2500 and coalesce(c.monto_cobrado,0) = 1500)
+        or replace(m,',','') like '%1500%500%' then
+    c.plan := 'P1500';                                    -- $1,500 + 2 × $500
   elsif m like '3%cuota%' then
     c.plan := 'C3';
   else
@@ -123,6 +128,8 @@ create or replace function public._contrato_link_pago(p text) returns text langu
     when 'U2000' then 'https://link.fastpaydirect.com/payment-link/6b0a3afb21a48a3872d2a08b'
     when 'C2'    then 'https://link.fastpaydirect.com/payment-link/6b05d138906a8b62055d955f'
     when 'C3'    then 'https://link.fastpaydirect.com/payment-link/6b05d10a906a8b62055d955e'
+    when 'C3_700' then 'https://link.fastpaydirect.com/payment-link/6b0da9cb906a8b62055db077'
+    when 'P1500' then 'https://link.fastpaydirect.com/payment-link/6b0ed198906a8b62055db672'
     when 'R500'  then 'https://link.fastpaydirect.com/payment-link/6b05d15521a48a3872d28f6a'
     when 'R600'  then 'https://link.fastpaydirect.com/payment-link/6b05d17221a48a3872d28f6b'
     when 'R700'  then 'https://link.fastpaydirect.com/payment-link/6b05d18d21a48a3872d28f6c'
