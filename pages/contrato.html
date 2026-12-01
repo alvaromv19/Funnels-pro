@@ -262,6 +262,9 @@ function buildTerms(r){
     if(t.cuota!==std) t.payLink="";
     t.total=t.cuota*t.n; t.today=t.cuota; t.label=`${t.n} cuotas mensuales de ${money(t.cuota)}`;
     t.montos=Array(t.n).fill(t.cuota);
+    // plan acordado con fecha fija para el segundo pago (campo "Contrato - Fecha límite saldo")
+    t.vence=r.saldo_vence||"";
+    if(t.vence && t.n===2) t.label=`2 pagos de ${money(t.cuota)} (el segundo a más tardar el ${fdate(t.vence)})`;
   } else if(t.plan==="C3_700"){
     // 3 cuotas mensuales de $700 (total $2,100)
     t.kind="cuotas"; t.n=3; t.cuota=700; t.montos=[700,700,700];
@@ -295,7 +298,7 @@ function contractHTML(t, c, meta){
       ? `<p><strong>Modalidad: Plan de ${t.n===2?"dos (2)":"tres (3)"} cuotas mensuales</strong> de ${d(money(m[0]))} cada una, por un total de ${d(moneyLong(t.total))}, mediante ${esc(METODO[t.met])}:</p>`
       : `<p><strong>Modalidad: Plan de ${t.n===2?"dos (2)":"tres (3)"} pagos mensuales</strong>, por un total de ${d(moneyLong(t.total))}, mediante ${esc(METODO[t.met])}:</p>`) + `
       <ul><li>Primera cuota: ${d(money(m[0]))}, al formalizar la inscripción.</li>
-      <li>Segunda cuota: ${d(money(m[1]))}, un (1) mes después del primer pago.</li>
+      <li>Segunda cuota: ${d(money(m[1]))}, ${t.vence?`a más tardar el ${d(fdate(t.vence))}`:"un (1) mes después del primer pago"}.</li>
       ${t.n===3?`<li>Tercera cuota: ${d(money(m[2]))}, dos (2) meses después del primer pago.</li>`:""}</ul>
       ${auto?`<p>EL CLIENTE autoriza que las cuotas se cobren automáticamente cada mes al mismo medio de pago, hasta completar el número de cuotas pactado; el plan termina solo con el cobro de la última cuota.</p>`:""}`;
   } else {
