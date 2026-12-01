@@ -177,7 +177,7 @@
 
     <div class="card hidden" id="c-done">
       <h2>✅ Contrato firmado</h2>
-      <p style="margin:0 0 6px">Tu copia en PDF se descargó en tu dispositivo y quedó guardada en el sistema de LIFEOFNENA LLC. También te llega por correo y WhatsApp.</p>
+      <p style="margin:0 0 6px">Tu firma quedó registrada y tu copia en PDF quedó guardada en el sistema de LIFEOFNENA LLC. También te llega por correo y WhatsApp. Si tu PDF no se descargó solo, usa el botón de abajo.</p>
       <p class="hint" style="margin-top:0">N.º de contrato: <b id="done-id"></b></p>
       <div id="done-pay" class="hidden" style="margin:16px 0">
         <p style="margin:0 0 10px"><b>Último paso:</b> completa tu pago para activar tu inscripción.</p>
@@ -185,7 +185,7 @@
         <p class="hint" id="done-pay-note"></p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-        <button class="btn ghost" onclick="Client.redownload()">Descargar mi PDF otra vez</button>
+        <button class="btn ghost" onclick="Client.redownload()">Descargar mi PDF</button>
       </div>
       <p class="hint" style="margin-top:14px">Tu asesora te escribirá por WhatsApp para agendar tu sesión de Onboarding.</p>
     </div>
@@ -520,7 +520,8 @@ const Client = {
       for(let i=1;i<=pages;i++){ pdf.setPage(i); pdf.setFontSize(7); pdf.setTextColor(120);
         pdf.text(`Contrato ${id} · SHA-256 ${hash.slice(0,16)}…`,14,H-7); pdf.text(`Página ${i} de ${pages}`,W-14,H-7,{align:"right"}); }
       this.pdf=pdf;
-      pdf.save(this.file);
+      // Primero se registra la firma y después se descarga: en algunos celulares la descarga
+      // abre el PDF en la misma pestaña y corta el envío si se hace antes.
       msg.textContent="Guardando tu copia firmada…";
       // 1) copia en Supabase Storage
       const path=`${r.contact_id}/${(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2))}.pdf`;
@@ -532,9 +533,10 @@ const Client = {
         nombre:c.n, doc_tipo:c.dt, doc_num:c.di, direccion:c.ad, pais:c.co, email:c.e, telefono:c.t }});
       if(error) throw error;
       this.done(id, data||{});
+      try{ pdf.save(this.file); }catch(e){ console.warn(e); }
     }catch(err){
       console.error(err); msg.className="msg err";
-      msg.textContent="Tu PDF se descargó, pero no se pudo registrar la firma ("+(err.message||"error de conexión")+"). Inténtalo de nuevo o envíale el PDF a tu asesora por WhatsApp.";
+      msg.textContent="No se pudo registrar tu firma ("+(err.message||"error de conexión")+"). Revisa tu conexión y vuelve a tocar «Firmar contrato». Si sigue fallando, escríbele a tu asesora por WhatsApp.";
       btn.disabled=false;
     }finally{ el.classList.remove("pdf"); }
   },
