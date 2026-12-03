@@ -456,7 +456,7 @@ const Sig = {
    CLIENTE
    ============================================================ */
 const Client = {
-  r:null, t:null, pdf:null, file:"",
+  r:null, t:null, pdf:null, pdfBlob:null, file:"",
   data(){ return { n:$("c-n").value.trim(), dt:$("c-dt").value, di:$("c-di").value.trim(), ad:$("c-ad").value.trim(),
                    co:$("c-co").value.trim(), e:$("c-e").value.trim(), t:$("c-t").value.trim() }; },
   start(r,t){
@@ -507,25 +507,14 @@ const Client = {
     const el=$("contract"); el.classList.add("pdf");
     this.file=`Contrato_Ruta90_${c.n.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"_")}_${id}.pdf`;
     try{
-      const stage=el.cloneNode(true); stage.removeAttribute("id"); stage.classList.add("pdf");
-      stage.style.cssText="width:680px;padding:0;margin:0";
-      const PW=680;
-      const pdf = await html2pdf().set({
-        margin:[14,14,16,14], filename:this.file, image:{type:"jpeg",quality:0.86},
-        html2canvas:{scale:1.7,useCORS:true,scrollX:0,scrollY:0,width:PW,windowWidth:PW,backgroundColor:"#fffdf8"},
-        jsPDF:{unit:"mm",format:"letter",orientation:"portrait"},
-        pagebreak:{mode:["css","legacy"],avoid:["h2","h3","li","p",".box",".terms",".sig-table",".audit"]}
-      }).from(stage).toPdf().get("pdf");
-      const pages=pdf.internal.getNumberOfPages(), W=pdf.internal.pageSize.getWidth(), H=pdf.internal.pageSize.getHeight();
-      for(let i=1;i<=pages;i++){ pdf.setPage(i); pdf.setFontSize(7); pdf.setTextColor(120);
-        pdf.text(`Contrato ${id} · SHA-256 ${hash.slice(0,16)}…`,14,H-7); pdf.text(`Página ${i} de ${pages}`,W-14,H-7,{align:"right"}); }
+      const pdf=await this.buildPdf(el, id, hash);
       this.pdf=pdf;
       // Primero se registra la firma y después se descarga: en algunos celulares la descarga
       // abre el PDF en la misma pestaña y corta el envío si se hace antes.
       msg.textContent="Guardando tu copia firmada…";
       // 1) copia en Supabase Storage
       const path=`${r.contact_id}/${(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2))}.pdf`;
-      const up=await sb.storage.from("contratos").upload(path, pdf.output("blob"), {contentType:"application/pdf", upsert:false});
+      const up=await sb.storage.from("contratos").upload(path, this.pdfBlob, {contentType:"application/pdf", upsert:false});
       if(up.error) throw up.error;
       // 2) registro de la firma (IP y hora los toma el servidor; avisa a GHL)
       const {data,error}=await sb.rpc("contrato_firmar",{p:{
@@ -533,7 +522,7 @@ const Client = {
         nombre:c.n, doc_tipo:c.dt, doc_num:c.di, direccion:c.ad, pais:c.co, email:c.e, telefono:c.t }});
       if(error) throw error;
       this.done(id, data||{});
-      try{ pdf.save(this.file); }catch(e){ console.warn(e); }
+      try{ this.savePdf(); }catch(e){ console.warn(e); }
     }catch(err){
       console.error(err); msg.className="msg err";
       msg.textContent="No se pudo registrar tu firma ("+(err.message||"error de conexión")+"). Revisa tu conexión y vuelve a tocar «Firmar contrato». Si sigue fallando, escríbele a tu asesora por WhatsApp.";
@@ -554,7 +543,73 @@ const Client = {
     }
     $("c-done").scrollIntoView({behavior:"smooth"});
   },
-  redownload(){ if(this.pdf) this.pdf.save(this.file); }
+  redownload(){ this.savePdf(); },
+  savePdf(){
+    if(!this.pdfBlob) return;
+    const url=URL.createObjectURL(this.pdfBlob), a=document.createElement("a");
+    a.href=url; a.download=this.file; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 60000);
+  },
+  /* El PDF se genera dentro de un iframe aislado de ancho fijo. En celulares, el zoom con los dedos (iOS)
+     y el agrandado automático de texto (Android) desplazaban o cortaban la captura cuando se hacía sobre la
+     página visible. Antes de guardar se revisa la imagen: si salió corrida o cortada, no se registra la firma. */
+  async buildPdf(el, id, hash){
+    const PW=680, FW=760;
+    const f=document.createElement("iframe");
+    f.setAttribute("aria-hidden","true"); f.tabIndex=-1;
+    f.style.cssText=`position:absolute;left:-${FW+400}px;top:0;width:${FW}px;height:1200px;border:0;pointer-events:none`;
+    document.body.appendChild(f);
+    try{
+      const d=f.contentDocument, w=f.contentWindow;
+      const css=[...document.querySelectorAll('style,link[rel="stylesheet"]')].map(n=>n.outerHTML).join("");
+      const tsa="-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%";
+      d.open();
+      d.write(`<!DOCTYPE html><html lang="es" style="${tsa}"><head><meta charset="utf-8"><meta name="viewport" content="width=${FW}, initial-scale=1">${css}<style>html,body{margin:0;padding:0;background:#fffdf8;${tsa}} body *{${tsa}}</style></head><body></body></html>`);
+      d.close();
+      const src=(document.querySelector('script[src*="html2pdf"]')||{}).src;
+      await new Promise((ok,ko)=>{ const s=d.createElement("script"); s.src=src; s.onload=ok; s.onerror=()=>ko(new Error("no cargó el generador de PDF")); d.head.appendChild(s); });
+      try{ await Promise.race([d.fonts.ready, new Promise(r=>setTimeout(r,4000))]); }catch(e){}
+      const stage=d.importNode(el,true); stage.removeAttribute("id"); stage.classList.add("pdf");
+      stage.style.cssText=`width:${PW}px;padding:0;margin:0`;
+      let lastErr="";
+      for(const scale of [1.7,1.3]){
+        // Las opciones se crean dentro del iframe: html2pdf usa instanceof Array y no reconoce arreglos de otra ventana
+        const opt=w.JSON.parse(JSON.stringify({
+          margin:[14,14,16,14], filename:this.file, image:{type:"jpeg",quality:0.86},
+          html2canvas:{scale,useCORS:true,scrollX:0,scrollY:0,width:PW,windowWidth:FW,backgroundColor:"#fffdf8"},
+          jsPDF:{unit:"mm",format:"letter",orientation:"portrait"},
+          pagebreak:{mode:["css","legacy"],avoid:["h2","h3","li","p",".box",".terms",".sig-table",".audit"]}
+        }));
+        const worker=w.html2pdf().set(opt).from(stage);
+        const canvas=await worker.toCanvas().get("canvas");
+        lastErr=this.checkCanvas(canvas, PW*scale);
+        if(lastErr){ console.warn("PDF descartado:", lastErr, "escala", scale); continue; }
+        const pdf=await worker.toPdf().get("pdf");
+        const pages=pdf.internal.getNumberOfPages(), W=pdf.internal.pageSize.getWidth(), H=pdf.internal.pageSize.getHeight();
+        for(let i=1;i<=pages;i++){ pdf.setPage(i); pdf.setFontSize(7); pdf.setTextColor(120);
+          pdf.text(`Contrato ${id} · SHA-256 ${hash.slice(0,16)}…`,14,H-7); pdf.text(`Página ${i} de ${pages}`,W-14,H-7,{align:"right"}); }
+        // Blob del documento principal (el del iframe no sirve para subir ni descargar una vez cerrado)
+        this.pdfBlob=new Blob([pdf.output("arraybuffer")],{type:"application/pdf"});
+        return pdf;
+      }
+      throw new Error("la copia en PDF no se generó completa en este navegador ("+lastErr+"). Abre el enlace en Chrome o Safari, sin zoom");
+    } finally { f.remove(); }
+  },
+  /* Revisa que el texto ocupe el ancho esperado: ni corrido a un lado ni cortado. */
+  checkCanvas(cv, expectW){
+    const W=cv.width, H=cv.height;
+    if(!W||!H||W<expectW*0.9) return "lienzo incompleto";
+    const ctx=cv.getContext("2d"); let minX=W, maxX=-1;
+    const step=Math.max(3, Math.floor(H/500));
+    for(let y=0;y<H;y+=step){
+      const row=ctx.getImageData(0,y,W,1).data;
+      for(let x=0;x<W;x++){ const i=x*4; if(row[i]+row[i+1]+row[i+2]<420){ if(x<minX)minX=x; if(x>maxX)maxX=x; } }
+    }
+    if(maxX<0) return "PDF en blanco";
+    if(minX>W*0.06) return "texto corrido a la derecha";
+    if(maxX<W*0.8) return "texto cortado o corrido a la izquierda";
+    return "";
+  }
 };
 
 /* ============================================================
@@ -568,7 +623,7 @@ const Client = {
   const {data, error}=await sb.rpc("contrato_get",{p_cid:cid});
   if(error||!data){ show("view-invalid"); return; }
   if(data.estado==="firmado"){
-    show("view-signed"); $("sg-num").textContent=data.numero||""; $("sg-date").textContent=fdate(data.firmado_at);
+    show("view-signed"); $("sg-num").textContent=data.numero||""; $("sg-date").textContent=data.firmado_at?fdate((d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`)(new Date(data.firmado_at))):"";
     $("sg-pdf").href=data.pdf_url||"#"; return;
   }
   const t=buildTerms(data);
