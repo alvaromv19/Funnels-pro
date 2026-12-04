@@ -474,6 +474,9 @@ const Client = {
     ["c-n","c-dt","c-di","c-ad","c-co","c-e","c-t"].forEach(id=>$(id).addEventListener("input",()=>{ this.render(); this.gate(); }));
     $("c-dt").addEventListener("change",()=>this.render());
     this.render(); Sig.init();
+    ["c-n","c-dt","c-di","c-ad","c-co","c-e","c-t","k-name"].forEach(id=>["change","blur","keyup"].forEach(ev=>$(id).addEventListener(ev,()=>{ if(id!=="k-name") this.render(); this.gate(); })));
+    // respaldo: el autocompletado de algunos celulares cambia el valor sin avisar
+    this.gateTimer=setInterval(()=>this.gate(), 800);
   },
   render(meta={}){ $("contract").innerHTML=contractHTML(this.t,this.data(),meta); },
   validData(){ const c=this.data(); return c.n.split(/\s+/).length>=2 && c.di.length>=4 && c.ad.length>=6 && c.co.length>=2 && /^\S+@\S+\.\S+$/.test(c.e); },
@@ -483,18 +486,28 @@ const Client = {
     document.querySelector(".paper").scrollIntoView({behavior:"smooth"});
     this.gate();
   },
-  norm(s){ return s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim().toLowerCase(); },
+  norm(s){ return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-zñ ]/g," ").replace(/\s+/g," ").trim(); },
   gate(){
-    if(!this.t) return;
-    const ok = this.validData() && $("k-read").checked && $("k-esign").checked && Sig.has && this.norm($("k-name").value)===this.norm($("c-n").value);
+    if(!this.t || this.busy) return;
+    const okData=this.validData(), read=$("k-read").checked, esign=$("k-esign").checked;
+    const nm=$("k-name").value, nameOk=!!this.norm(nm) && this.norm(nm)===this.norm($("c-n").value);
+    const ok = okData && read && esign && Sig.has && nameOk;
     $("btn-sign").disabled=!ok;
-    if($("k-read").checked){ $("st2").className="done"; $("st3").className="on"; }
-    const nm=$("k-name").value.trim();
-    $("sign-msg").className="msg err";
-    $("sign-msg").textContent = nm && this.norm(nm)!==this.norm($("c-n").value) ? "El nombre escrito debe coincidir con el nombre del contrato." : (!this.validData() && $("k-read").checked ? "Completa tus datos en el paso 1." : "");
+    if(read){ $("st2").className="done"; $("st3").className="on"; }
+    const started = read || esign || Sig.has || nm.trim();
+    const miss=[];
+    if(!okData) miss.push("completar tus datos del paso 1 (nombre y apellido, documento, domicilio, país y correo)");
+    if(!read) miss.push("marcar la casilla «Leí el contrato completo»");
+    if(!esign) miss.push("marcar la casilla «Acepto firmar… por medios electrónicos»");
+    if(!Sig.has) miss.push("dibujar tu firma en el recuadro");
+    if(!nameOk) miss.push(nm.trim() ? `escribir tu nombre igual que en el paso 1: «${$("c-n").value.trim()}»` : "escribir tu nombre completo");
+    const m=$("sign-msg");
+    if(ok){ m.className=this.lastErr?"msg err":"msg info"; m.textContent=this.lastErr||"Todo listo: toca «Firmar contrato»."; }
+    else if(started){ m.className="msg err"; m.textContent="Para activar el botón falta: "+miss.join("; ")+"."; }
+    else { m.textContent=""; }
   },
   async sign(){
-    const btn=$("btn-sign"), msg=$("sign-msg"); btn.disabled=true; msg.className="msg info"; msg.textContent="Sellando y generando tu PDF…";
+    const btn=$("btn-sign"), msg=$("sign-msg"); this.busy=true; this.lastErr=""; btn.disabled=true; msg.className="msg info"; msg.textContent="Sellando y generando tu PDF…";
     const c=this.data(), r=this.r, now=new Date();
     const id="R90-"+todayISO().replace(/-/g,"").slice(2)+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
     const base={ id, date:fdate(todayISO()), utc:now.toISOString().replace("T"," ").slice(0,19), tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"",
@@ -521,12 +534,13 @@ const Client = {
         contact_id:r.contact_id, numero:id, pdf_path:path, hash, version:CFG.version, ua:base.ua, tz:base.tz, nombre_escrito:base.typed,
         nombre:c.n, doc_tipo:c.dt, doc_num:c.di, direccion:c.ad, pais:c.co, email:c.e, telefono:c.t }});
       if(error) throw error;
+      clearInterval(this.gateTimer);
       this.done(id, data||{});
       try{ this.savePdf(); }catch(e){ console.warn(e); }
     }catch(err){
       console.error(err); msg.className="msg err";
       msg.textContent="No se pudo registrar tu firma ("+(err.message||"error de conexión")+"). Revisa tu conexión y vuelve a tocar «Firmar contrato». Si sigue fallando, escríbele a tu asesora por WhatsApp.";
-      btn.disabled=false;
+      this.lastErr=msg.textContent; btn.disabled=false; this.busy=false;
     }finally{ el.classList.remove("pdf"); }
   },
   done(id, res){
