@@ -1,75 +1,186 @@
 {
-  "rev": "2026-12-14",
+  "rev": "2026-12-14-v2",
   "roles": [
     {
       "id": "alvaro",
       "name": "Alvaro",
-      "role": "Dirección, estrategia y copy",
+      "role": "Dirección, estrategia, copy y tráfico de la agencia",
       "areas": [
-        "Dirección y estrategia de la agencia",
-        "Oferta, precio y garantía",
-        "Copywriting: guiones de setting, VSL, página de ventas, creativos",
-        "Elección de nicho y análisis de mercado mensual",
-        "Definición de KPIs del embudo"
-      ],
-      "tasks": [
-        { "id": "a1", "t": "Unificar propuesta y contrato: precio, producto, agentes de IA y garantía", "s": 0 },
-        { "id": "a2", "t": "Escribir guion de reactivación de base de datos para Ayrton", "s": 0 },
-        { "id": "a3", "t": "Plantilla de copy de VSL y página de ventas por nicho", "s": 0 },
-        { "id": "a4", "t": "Definir KPIs y metas por etapa del embudo", "s": 0 },
-        { "id": "a5", "t": "Definir canal de adquisición de leads nuevos (más allá de la base de datos)", "s": 0 }
+        "Agencia: dirección y estrategia",
+        "Agencia: oferta, precio y garantía",
+        "Agencia: tráfico pagado (Meta Ads) y contenido",
+        "Agencia: copywriting de guiones, anuncios y propuesta",
+        "Fulfillment: apoyo en nicho, oferta y copy de VSL y página"
       ]
     },
     {
       "id": "ayrton",
       "name": "Ayrton",
-      "role": "Setter y closer",
+      "role": "Setter y closer de la agencia",
       "areas": [
-        "Reactivación de leads de bases de datos anteriores",
-        "Calificación y agenda de llamadas",
-        "Llamadas de cierre con la propuesta",
-        "Firma de contrato y cobro",
-        "Onboarding y handoff a operaciones"
-      ],
-      "tasks": [
-        { "id": "y1", "t": "Segmentar la base de datos antigua por última interacción e interés", "s": 0 },
-        { "id": "y2", "t": "Ejecutar secuencia de reactivación por WhatsApp", "s": 0 },
-        { "id": "y3", "t": "Registrar métricas diarias: contactados, respuestas, agendas, asistencias, cierres", "s": 0 },
-        { "id": "y4", "t": "Formulario de onboarding post-pago y entrega a Santiago", "s": 0 }
+        "Agencia: reactivación de bases de datos",
+        "Agencia: calificación y agenda de llamadas",
+        "Agencia: cierre, contrato y cobro",
+        "Agencia: handoff del cliente a fulfillment",
+        "Agencia: upsell a high ticket"
       ]
     },
     {
       "id": "santiago",
       "name": "Santiago",
-      "role": "Operación y orquestación de agentes",
+      "role": "Fulfillment: operación y orquestación de agentes",
       "areas": [
-        "Entrega del negocio al cliente (día 1 a 20)",
-        "Orquestación de agentes: publicidad, contenido, análisis de mercado, publicación",
-        "Producción: branding, ebook, bonos, página, creativos, edición",
-        "Campañas de Meta Ads y control de los USD 200",
-        "Reportes y optimización post-lanzamiento"
-      ],
-      "tasks": [
-        { "id": "s1", "t": "Documentar el SOP de entrega día 1 a 20 con checklist por cliente", "s": 0 },
-        { "id": "s2", "t": "Plantillas base de los 4 agentes de IA", "s": 0 },
-        { "id": "s3", "t": "Carpeta de evidencias por cliente (entregables con fecha, para la garantía)", "s": 0 },
-        { "id": "s4", "t": "Plantilla de reporte quincenal al cliente", "s": 0 }
+        "Fulfillment: entrega del negocio (día 0 a 20)",
+        "Fulfillment: agentes de publicidad, contenido, análisis y publicación",
+        "Fulfillment: producción de branding, producto, página y creativos",
+        "Fulfillment: campañas del cliente y control de los USD 200",
+        "Fulfillment: reportes y optimización post-lanzamiento"
       ]
     }
   ],
-  "stages": [
-    { "id": "e1", "ph": "Pre-venta", "when": "Día −7 a −1", "title": "Reactivación de base de datos", "who": ["ayrton", "alvaro"], "what": "Mensaje de reactivación por WhatsApp a leads antiguos, segmentados por última interacción. Alvaro escribe el guion y Ayrton lo ejecuta.", "out": "El lead responde", "kpi": "% de respuesta", "s": 0 },
-    { "id": "e2", "ph": "Pre-venta", "when": "Día −7 a −1", "title": "Calificación (setting)", "who": ["ayrton"], "what": "Objetivo del lead, capacidad de inversión, tiempo disponible e intentos previos. Se descartan curiosos antes de la llamada.", "out": "Lead calificado", "kpi": "% calificados", "s": 0 },
-    { "id": "e3", "ph": "Pre-venta", "when": "≤ 48 h", "title": "Agenda de llamada", "who": ["ayrton"], "what": "Llamada agendada en 48 h como máximo, con recordatorios 24 h y 1 h antes.", "out": "Llamada en calendario", "kpi": "% de asistencia", "s": 0 },
-    { "id": "e4", "ph": "Venta", "when": "Día 0", "title": "Llamada de cierre", "who": ["ayrton"], "what": "Diagnóstico, presentación de la propuesta, objeciones y elección entre pago único o plan.", "out": "Sí del cliente", "kpi": "% de cierre sobre asistidas", "s": 0 },
-    { "id": "e5", "ph": "Venta", "when": "Día 0", "title": "Contrato y pago", "who": ["ayrton"], "what": "Firma del contrato y pago acreditado. Los plazos del contrato empiezan a contar desde aquí.", "out": "Pago acreditado", "kpi": "Días entre cierre y pago", "s": 0 },
-    { "id": "e6", "ph": "Entrega", "when": "Día 0–1", "title": "Onboarding y handoff", "who": ["ayrton", "santiago"], "what": "Formulario con la información del cliente, accesos y grupo de proyecto. Recordar que el dominio y el hosting corren a cargo del cliente.", "out": "Ficha del cliente completa", "kpi": "Horas hasta el handoff", "s": 0 },
-    { "id": "e7", "ph": "Entrega", "when": "Día 1–2", "title": "Nicho confirmado por escrito", "who": ["alvaro"], "what": "Análisis de mercado y elección del nicho. El contrato exige confirmarlo por escrito antes de empezar el branding.", "out": "Confirmación escrita enviada", "kpi": "—", "s": 0 },
-    { "id": "e8", "ph": "Entrega", "when": "Día 2–7", "title": "Branding, cuentas y creativos", "who": ["santiago", "alvaro"], "what": "Nombre, logo, colores y propuesta de valor; cuentas de Instagram y Facebook; 30 creativos e historias destacadas.", "out": "Hito contractual del día 7", "kpi": "Entregado a tiempo", "s": 0 },
-    { "id": "e9", "ph": "Entrega", "when": "Día 7–15", "title": "Producto, bonos y página de ventas", "who": ["alvaro", "santiago"], "what": "Infoproducto y 4 bonos, página de ventas con VSL (copy de Alvaro, producción y edición de Santiago) y dashboard del cliente.", "out": "Página publicada", "kpi": "Entregado a tiempo", "s": 0 },
-    { "id": "e10", "ph": "Entrega", "when": "Día 15–20", "title": "Lanzamiento de campañas", "who": ["santiago"], "what": "Campañas de Meta Ads activas con el agente de publicidad. Los USD 200 se transfieren al crear las campañas. Se verifica el tracking.", "out": "Hito contractual: negocio en venta", "kpi": "Primera venta", "s": 0 },
-    { "id": "e11", "ph": "Resultados", "when": "Mes 1–2", "title": "Optimización y reportes", "who": ["santiago", "alvaro"], "what": "Ciclo publica, mide, aprende y mejora. Reporte quincenal al cliente y análisis de mercado mensual.", "out": "Inversión del cliente recuperada", "kpi": "CPA, ventas, ROAS", "s": 0 },
-    { "id": "e12", "ph": "Resultados", "when": "Mes 3–4", "title": "Escalado a high ticket", "who": ["alvaro", "ayrton"], "what": "Asesoría o programa premium para el cliente. Se capta testimonio y caso de éxito, que alimenta la adquisición de la agencia.", "out": "Upsell o caso documentado", "kpi": "% de upsell, testimonios", "s": 0 }
+  "tracks": [
+    {
+      "id": "agencia",
+      "name": "Agencia",
+      "desc": "Cómo consigue clientes Negocios Digitales: oferta, tráfico, setting, cierre y entrega a fulfillment. A cargo de Alvaro y Ayrton.",
+      "stages": [
+        {
+          "id": "ag1", "when": "Base", "title": "Oferta y posicionamiento",
+          "what": "Una sola oferta coherente entre propuesta, contrato y llamada: precio, producto, garantía y promesas que se pueden demostrar.",
+          "out": "Propuesta y contrato alineados", "kpi": "0 contradicciones",
+          "tasks": [
+            { "id": "t1", "t": "Unificar propuesta y contrato: precio, producto, agentes de IA y garantía", "who": "alvaro", "s": 0 },
+            { "id": "t2", "t": "Definir el plazo de la garantía (hoy está en blanco en el contrato)", "who": "alvaro", "s": 0 },
+            { "id": "t3", "t": "Respaldar con casos reales los claims de ingresos o retirarlos", "who": "alvaro", "s": 0 }
+          ]
+        },
+        {
+          "id": "ag2", "when": "Continuo", "title": "Tráfico y contenido de la agencia",
+          "what": "Generación de leads nuevos con Meta Ads y contenido orgánico, para no depender solo de la base de datos antigua.",
+          "out": "Flujo semanal de leads nuevos", "kpi": "CPL, leads por semana",
+          "tasks": [
+            { "id": "t4", "t": "Definir presupuesto mensual de tráfico de la agencia", "who": "alvaro", "s": 0 },
+            { "id": "t5", "t": "Montar campaña de captación (formulario o WhatsApp) con tracking", "who": "alvaro", "s": 0 },
+            { "id": "t6", "t": "Producir el primer lote de creativos y copys de anuncios", "who": "alvaro", "s": 0 }
+          ]
+        },
+        {
+          "id": "ag3", "when": "Día −7 a −1", "title": "Reactivación de base de datos",
+          "what": "Mensajes de reactivación por WhatsApp a leads antiguos, segmentados por última interacción.",
+          "out": "El lead responde", "kpi": "% de respuesta",
+          "tasks": [
+            { "id": "t7", "t": "Escribir guion de reactivación", "who": "alvaro", "s": 0 },
+            { "id": "t8", "t": "Segmentar la base de datos por última interacción e interés", "who": "ayrton", "s": 0 },
+            { "id": "t9", "t": "Ejecutar la secuencia de reactivación", "who": "ayrton", "s": 0 }
+          ]
+        },
+        {
+          "id": "ag4", "when": "≤ 48 h", "title": "Calificación y agenda",
+          "what": "Objetivo, capacidad de inversión, tiempo disponible e intentos previos. Solo se agenda a quien califica, con recordatorios 24 h y 1 h antes.",
+          "out": "Llamada agendada con lead calificado", "kpi": "% calificados, % de asistencia",
+          "tasks": [
+            { "id": "t10", "t": "Guion de calificación con criterios de descarte", "who": "alvaro", "s": 0 },
+            { "id": "t11", "t": "Configurar recordatorios automáticos de la llamada", "who": "ayrton", "s": 0 }
+          ]
+        },
+        {
+          "id": "ag5", "when": "Día 0", "title": "Cierre, contrato y pago",
+          "what": "Llamada de cierre con la propuesta, manejo de objeciones, firma del contrato y pago acreditado. Desde aquí corren los plazos del contrato.",
+          "out": "Pago acreditado", "kpi": "% de cierre sobre asistidas",
+          "tasks": [
+            { "id": "t12", "t": "Guion de cierre y banco de objeciones", "who": "alvaro", "s": 0 },
+            { "id": "t13", "t": "Registrar métricas diarias: contactados, respuestas, agendas, asistencias, cierres", "who": "ayrton", "s": 0 }
+          ]
+        },
+        {
+          "id": "ag6", "when": "Día 0–1", "title": "Handoff a fulfillment",
+          "what": "El cliente pasa a fulfillment con su ficha completa: formulario, accesos y grupo de proyecto. Dominio y hosting corren a cargo del cliente.",
+          "out": "Santiago confirma la recepción", "kpi": "Horas hasta el handoff",
+          "tasks": [
+            { "id": "t14", "t": "Crear el formulario de onboarding post-pago", "who": "ayrton", "s": 0 },
+            { "id": "t15", "t": "Definir el mensaje de bienvenida y la creación del grupo de proyecto", "who": "ayrton", "s": 0 }
+          ]
+        },
+        {
+          "id": "ag7", "when": "Mes 3–4", "title": "Upsell y casos de éxito",
+          "what": "Cuando fulfillment entrega resultados, la agencia ofrece el high ticket y convierte el caso en contenido y anuncios.",
+          "out": "Upsell cerrado o caso documentado", "kpi": "% de upsell, testimonios por mes",
+          "tasks": [
+            { "id": "t16", "t": "Diseñar la oferta high ticket (asesoría o programa)", "who": "alvaro", "s": 0 },
+            { "id": "t17", "t": "Pedir testimonio en video a cada cliente con resultados", "who": "ayrton", "s": 0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fulfillment",
+      "name": "Fulfillment",
+      "desc": "Cómo se entrega lo vendido: del onboarding a los resultados del cliente, siguiendo los plazos del contrato. A cargo de Santiago con apoyo de Alvaro.",
+      "stages": [
+        {
+          "id": "fu1", "when": "Día 0–1", "title": "Onboarding",
+          "what": "Recepción del cliente desde la agencia: revisión de la ficha, accesos y calendario de entregas.",
+          "out": "Calendario de entregas enviado al cliente", "kpi": "Ficha completa en 24 h",
+          "tasks": [
+            { "id": "t18", "t": "Documentar el SOP de entrega día 1 a 20 con checklist por cliente", "who": "santiago", "s": 0 },
+            { "id": "t19", "t": "Carpeta de evidencias por cliente, con fecha de cada entregable (respaldo de la garantía)", "who": "santiago", "s": 0 }
+          ]
+        },
+        {
+          "id": "fu2", "when": "Día 1–2", "title": "Nicho confirmado por escrito",
+          "what": "Análisis de mercado y elección del nicho. El contrato exige confirmarlo por escrito antes del branding.",
+          "out": "Confirmación escrita enviada", "kpi": "—",
+          "tasks": [
+            { "id": "t20", "t": "Plantilla del agente de análisis de mercado", "who": "santiago", "s": 0 },
+            { "id": "t21", "t": "Validar el nicho y la oferta del cliente", "who": "alvaro", "s": 0 }
+          ]
+        },
+        {
+          "id": "fu3", "when": "Día 2–7", "title": "Branding, cuentas y creativos",
+          "what": "Nombre, logo, colores y propuesta de valor; cuentas de Instagram y Facebook; 30 creativos e historias destacadas.",
+          "out": "Hito contractual del día 7", "kpi": "Entregado a tiempo",
+          "tasks": [
+            { "id": "t22", "t": "Plantilla del agente de contenido", "who": "santiago", "s": 0 },
+            { "id": "t23", "t": "Plantilla del agente de publicación", "who": "santiago", "s": 0 }
+          ]
+        },
+        {
+          "id": "fu4", "when": "Día 7–15", "title": "Producto, bonos y página de ventas",
+          "what": "Infoproducto y 4 bonos, página de ventas con VSL y dashboard del cliente.",
+          "out": "Página publicada", "kpi": "Entregado a tiempo",
+          "tasks": [
+            { "id": "t24", "t": "Plantilla de copy de VSL y página de ventas por nicho", "who": "alvaro", "s": 0 },
+            { "id": "t25", "t": "Plantilla de página de ventas y dashboard del cliente", "who": "santiago", "s": 0 }
+          ]
+        },
+        {
+          "id": "fu5", "when": "Día 15–20", "title": "Lanzamiento de campañas",
+          "what": "Campañas de Meta Ads activas con el agente de publicidad. Los USD 200 se transfieren al crear las campañas. Tracking verificado.",
+          "out": "Hito contractual: negocio en venta", "kpi": "Primera venta",
+          "tasks": [
+            { "id": "t26", "t": "Plantilla del agente de publicidad", "who": "santiago", "s": 0 },
+            { "id": "t27", "t": "Checklist de tracking antes de lanzar", "who": "santiago", "s": 0 }
+          ]
+        },
+        {
+          "id": "fu6", "when": "Mes 1–2", "title": "Optimización y reportes",
+          "what": "Ciclo publica, mide, aprende y mejora. Reporte quincenal al cliente y análisis de mercado mensual.",
+          "out": "Inversión del cliente recuperada", "kpi": "CPA, ventas, ROAS",
+          "tasks": [
+            { "id": "t28", "t": "Plantilla de reporte quincenal al cliente", "who": "santiago", "s": 0 },
+            { "id": "t29", "t": "Revisión mensual de estrategia por cliente", "who": "alvaro", "s": 0 }
+          ]
+        },
+        {
+          "id": "fu7", "when": "Mes 3–4", "title": "Cierre de ciclo y paso a agencia",
+          "what": "Resultados documentados y cliente listo para escalar. Se avisa a la agencia para el upsell y el caso de éxito.",
+          "out": "Aviso a Ayrton con resultados", "kpi": "Clientes con resultados documentados",
+          "tasks": [
+            { "id": "t30", "t": "Plantilla de resumen de resultados del cliente", "who": "santiago", "s": 0 }
+          ]
+        }
+      ]
+    }
   ],
   "risks": [
     { "id": "r1", "t": "Precio inconsistente: la propuesta dice USD 3.000 y el contrato USD 2.000.", "who": "alvaro", "done": false },
@@ -77,9 +188,11 @@
     { "id": "r3", "t": "Los agentes de IA y el dashboard están en la propuesta pero no en el contrato.", "who": "alvaro", "done": false },
     { "id": "r4", "t": "Garantía: la propuesta promete devolución total, el contrato dice «reembolso parcial» y el plazo de garantía está en blanco.", "who": "alvaro", "done": false },
     { "id": "r5", "t": "Claims de ingresos (USD 1.000–2.000 al mes, recuperar la inversión en 1–2 meses) sin casos documentados que los respalden.", "who": "alvaro", "done": false },
-    { "id": "r6", "t": "Pipeline dependiente de una base de datos antigua, sin canal de leads nuevos asignado.", "who": "alvaro", "done": false }
+    { "id": "r6", "t": "Pipeline dependiente de una base de datos antigua, sin canal de leads nuevos activo.", "who": "alvaro", "done": false },
+    { "id": "r7", "t": "Alvaro está en ambos frentes (agencia y fulfillment): riesgo de cuello de botella en copy y estrategia.", "who": "alvaro", "done": false }
   ],
   "log": [
+    { "d": "14/12/2026", "m": "Hoja de ruta separada en Agencia y Fulfillment, con tareas dentro de cada etapa" },
     { "d": "14/12/2026", "m": "Hoja de ruta creada: roles iniciales y recorrido del cliente" }
   ]
 }
