@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hoja de ruta · Negocios Digitales</title>
+<meta name="description" content="Hoja de ruta interna del equipo: roles, tareas por persona y recorrido del cliente desde el primer contacto hasta los resultados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--mute:light-dark(#53667d,#9db2c8);--line:light-dark(#dfe7ef,#1f3550);--card:light-dark(#f5f9fc,#10213a);--sky:#4fb3e8;--skyd:light-dark(#2b8fc7,#4fb3e8);--org:#ff7a1a;--band:light-dark(#4fb3e8,#123457);--bandink:light-dark(#0b1d33,#e8f1fa);--c-alvaro:#ff7a1a;--c-ayrton:#4fb3e8;--c-santiago:light-dark(#10223a,#c9dcef)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,4vw,36px);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--org);outline-offset:2px}
+[contenteditable]{border-radius:4px;cursor:text}[contenteditable]:hover{background:light-dark(#eaf4fb,#17304f)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:var(--bandink);padding:28px 0 32px}
+.top h1{font-size:clamp(34px,6vw,52px);font-weight:700}
+.top p{margin:10px 0 0;max-width:62ch;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+.kpi{background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.06));border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font:600 clamp(28px,4vw,38px)/1 Outfit,sans-serif}
+.kpi b.hot{color:light-dark(#c4520a,#ff9a4d)}
+.kpi span{font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.btn{border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:var(--bandink);color:var(--band);font-weight:600}
+.btn.ghost{background:transparent;color:var(--bandink);box-shadow:inset 0 0 0 1.5px currentColor}
+.pill{font-size:14px;padding:6px 12px;border-radius:999px;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08))}
+.pill.local{background:var(--org);color:#1a0b00;font-weight:600}
+.msg{font-size:14px;min-height:1.2em}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;font-size:15px}
+.nav a:hover{background:var(--card)}
+@media(max-width:900px){.nav{position:static}}
+html{scroll-padding-top:72px}
+section{padding:44px 0 8px}
+.lead{color:var(--mute);margin:8px 0 22px;max-width:70ch}
+</style>
+<header class="top">
+  <div class="wrap">
+    <h1>Hoja de ruta · Negocios Digitales</h1>
+    <p>Quién hace qué y en qué orden, desde el primer mensaje al lead hasta que el cliente tiene resultados. Haz clic en cualquier texto para editarlo y en los estados para cambiarlos.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="bar">
+      <span class="pill" id="sync">Cargando…</span>
+      <button class="btn" id="copy">Copiar JSON</button>
+      <button class="btn ghost" id="reset">Descartar cambios locales</button>
+      <span class="msg" id="msg" role="status"></span>
+    </div>
+  </div>
+</header>
+<nav class="nav"><div class="wrap"><a href="#equipo">Equipo</a><a href="#recorrido">Recorrido del cliente</a><a href="#riesgos">Riesgos</a><a href="#cambios">Cambios</a><a href="#actualizar">Cómo actualizar</a></div></nav>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.person{background:var(--card);border-radius:16px;padding:20px;border-top:6px solid var(--c)}
+.person h3{font-size:26px;font-weight:600}
+.person .role{color:var(--mute);margin:4px 0 14px}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--c)}
+.small{font-size:14px;color:var(--mute);margin:6px 0 14px}
+.person h4{font:600 15px Inter,sans-serif;margin:16px 0 6px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line)}
+.list li [contenteditable]{flex:1;padding:2px 4px}
+.list li.done [contenteditable]{text-decoration:line-through;color:var(--mute)}
+.st{flex:none;border:0;border-radius:999px;padding:4px 10px;min-height:32px;font-size:13px;font-weight:600;min-width:84px}
+.st0{background:var(--line)}.st1{background:var(--sky);color:#06233a}.st2{background:light-dark(#10223a,#e8f1fa);color:var(--bg)}
+.x{flex:none;border:0;background:none;color:var(--mute);width:32px;height:32px;border-radius:8px;font-size:18px;line-height:1}
+.x:hover{background:var(--line);color:var(--ink)}
+.add{display:flex;gap:8px;margin-top:10px}
+.add input{flex:1;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.add button{border:0;border-radius:10px;padding:0 14px;background:var(--c);color:#fff;font-weight:600}
+.person[data-p=ayrton] .add button{color:#06233a}.person[data-p=santiago] .add button{color:var(--bg)}
+</style>
+<section id="equipo">
+  <div class="wrap">
+    <h2>Equipo y responsabilidades</h2>
+    <p class="lead">Roles iniciales. Cada persona tiene sus áreas fijas y sus tareas actuales; el estado de cada tarea cambia entre pendiente, en curso y hecho.</p>
+    <div class="team" id="team"></div>
+  </div>
+</section>
+
+<style>
+.phases{display:flex;border-radius:12px;overflow:hidden;margin-bottom:18px;font-size:14px;font-weight:600}
+.phases div{padding:12px;color:#06233a}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tl{list-style:none;margin:0;padding:0}
+.stage{display:grid;grid-template-columns:120px 28px minmax(0,1fr);gap:0 14px}
+.stage .when{text-align:right;padding-top:16px;font-weight:600;font-size:15px}
+.stage .when small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.rail{position:relative;display:flex;justify-content:center}
+.rail::before{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--line)}
+.rail i{position:relative;margin-top:18px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--ph)}
+.stage.ok .rail i{background:var(--ph)}
+.sc{background:var(--card);border-radius:14px;padding:16px 18px;margin-bottom:14px;border-left:4px solid var(--ph)}
+.sc .hd{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.sc h3{font-size:21px;font-weight:600;padding:2px 4px}
+.sc p{margin:8px 0;padding:2px 4px}
+.owners{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.own{border:1.5px solid var(--c);background:transparent;border-radius:999px;padding:4px 10px;min-height:32px;font-size:13px;font-weight:600;opacity:.45}
+.own[aria-pressed=true]{background:var(--c);opacity:1;color:#fff}.own[data-p=ayrton][aria-pressed=true]{color:#06233a}.own[data-p=santiago][aria-pressed=true]{color:var(--bg)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;font-size:14px;margin-top:8px}
+.meta div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.meta b{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.vst{border:0;border-radius:999px;padding:6px 12px;min-height:36px;font-size:13px;font-weight:600;background:var(--line)}
+.ok .vst{background:var(--org);color:#1a0b00}
+@media(max-width:600px){.stage{grid-template-columns:20px minmax(0,1fr)}.stage .when{grid-column:2;text-align:left;padding-top:0}.rail{grid-row:1/3;grid-column:1}.sc{grid-column:2}}
+</style>
+<section id="recorrido">
+  <div class="wrap">
+    <h2>Recorrido del cliente</h2>
+    <p class="lead">Del primer contacto al resultado. Los plazos del día 0 al 20 salen del contrato vigente; marca cada etapa como validada cuando el equipo la confirme en la práctica.</p>
+    <div class="phases" id="phases"></div>
+    <div class="filters" id="filters"></div>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<style>
+.risks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.risk{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:12px;padding:12px 14px;border-left:4px solid var(--org)}
+.risk.done{border-left-color:var(--line);opacity:.65}.risk.done [contenteditable]{text-decoration:line-through}
+.risk input{width:22px;height:22px;margin-top:3px;accent-color:var(--org)}
+.risk [contenteditable]{flex:1;padding:2px 4px}
+.tag{flex:none;font-size:13px;font-weight:600;color:var(--mute)}
+.log{list-style:none;margin:0;padding:0;font-size:15px}
+.log li{display:flex;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.log time{flex:none;color:var(--mute);width:150px}
+.how{background:var(--card);border-radius:14px;padding:18px 20px;margin-bottom:56px}
+.how ol{margin:8px 0 0;padding-left:20px}
+code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:14px;overflow-wrap:anywhere}
+</style>
+<section id="riesgos">
+  <div class="wrap">
+    <h2>Riesgos abiertos</h2>
+    <p class="lead">Detectados al comparar la propuesta comercial con el contrato de venta. Márcalos cuando estén resueltos.</p>
+    <ul class="risks" id="risks"></ul>
+    <div class="add" style="--c:var(--org)"><input id="newRisk" placeholder="Agregar riesgo…" aria-label="Agregar riesgo"><button data-act="addRisk" style="color:#1a0b00">Agregar</button></div>
+  </div>
+</section>
+<section id="cambios">
+  <div class="wrap">
+    <h2>Registro de cambios</h2>
+    <p class="lead">Lo último que se modificó en este navegador y en el repositorio.</p>
+    <ul class="log" id="log"></ul>
+  </div>
+</section>
+<section id="actualizar">
+  <div class="wrap">
+    <div class="how">
+      <h3 style="font-size:22px">Cómo se actualiza</h3>
+      <ol>
+        <li>Edita aquí: tus cambios se guardan en este navegador y la etiqueta de arriba pasa a «Cambios locales sin subir».</li>
+        <li>Pulsa <b>Copiar JSON</b> y reemplaza con ese contenido el archivo <code>negocios-digitales/hoja-de-ruta/roadmap.json</code> del repo Funnels-pro (o pásaselo a Claude para que haga el commit).</li>
+        <li>Al publicarse, todos ven la nueva versión. Cada actualización del repo cambia el campo <code>rev</code>; si alguien tenía cambios locales sobre una versión anterior, la página se lo avisa.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const KEY='nd-hoja-de-ruta';
+const ST=['Pendiente','En curso','Hecho'];
+const PH={'Pre-venta':'#9fd6f3','Venta':'#4fb3e8','Entrega':'#ffb27a','Resultados':'#ff7a1a'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null,base=null,local=false,fPh='Todas',fWho='todos';
+
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},del(){try{localStorage.removeItem(KEY)}catch(e){}}};
+const now=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`};
+const person=id=>D.roles.find(r=>r.id===id);
+const flash=t=>{$('msg').textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>$('msg').textContent='',3500)};
+
+function save(m){
+  if(m){D.log.unshift({d:now(),m});D.log=D.log.slice(0,60)}
+  local=true;store.set({rev:D.rev,data:D});render();
+}
+
+function render(){
+  const tasks=D.roles.flatMap(r=>r.tasks),done=tasks.filter(t=>t.s===2).length;
+  const ok=D.stages.filter(s=>s.s===1).length,open=D.risks.filter(r=>!r.done).length;
+  $('kpis').innerHTML=[[`${done}/${tasks.length}`,'tareas hechas'],[`${ok}/${D.stages.length}`,'etapas validadas'],[open,'riesgos abiertos',open>0],['20 días','del pago a negocio en venta']]
+    .map(([v,l,h])=>`<div class="kpi"><b class="${h?'hot':''}">${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  $('sync').textContent=local?'Cambios locales sin subir':`Versión del repo · ${D.rev}`;
+  $('sync').className='pill'+(local?' local':'');
+
+  $('team').innerHTML=D.roles.map(r=>{
+    const d=r.tasks.filter(t=>t.s===2).length,pc=r.tasks.length?Math.round(d/r.tasks.length*100):0;
+    return `<article class="person" data-p="${esc(r.id)}" style="--c:var(--c-${esc(r.id)})">
+      <h3>${esc(r.name)}</h3><div class="role" contenteditable data-ed="role" data-r="${esc(r.id)}">${esc(r.role)}</div>
+      <div class="prog"><i style="width:${pc}%"></i></div><div class="small">${d} de ${r.tasks.length} tareas hechas</div>
+      <h4>Responsabilidades</h4>
+      <ul class="list">${r.areas.map((a,i)=>`<li><span contenteditable data-ed="area" data-r="${esc(r.id)}" data-i="${i}">${esc(a)}</span><button class="x" data-act="delArea" data-r="${esc(r.id)}" data-i="${i}" aria-label="Quitar">×</button></li>`).join('')}</ul>
+      <div class="add"><input data-in="area" data-r="${esc(r.id)}" placeholder="Agregar responsabilidad…" aria-label="Agregar responsabilidad de ${esc(r.name)}"><button data-act="addArea" data-r="${esc(r.id)}">+</button></div>
+      <h4>Tareas actuales</h4>
+      <ul class="list">${r.tasks.map(t=>`<li class="${t.s===2?'done':''}"><button class="st st${t.s}" data-act="cycle" data-r="${esc(r.id)}" data-t="${esc(t.id)}">${ST[t.s]}</button><span contenteditable data-ed="task" data-r="${esc(r.id)}" data-t="${esc(t.id)}">${esc(t.t)}</span><button class="x" data-act="delTask" data-r="${esc(r.id)}" data-t="${esc(t.id)}" aria-label="Eliminar tarea">×</button></li>`).join('')}</ul>
+      <div class="add"><input data-in="task" data-r="${esc(r.id)}" placeholder="Nueva tarea…" aria-label="Nueva tarea para ${esc(r.name)}"><button data-act="addTask" data-r="${esc(r.id)}">+</button></div>
+    </article>`}).join('');
+
+  const counts=Object.keys(PH).map(p=>[p,D.stages.filter(s=>s.ph===p).length]);
+  $('phases').innerHTML=counts.map(([p,n])=>`<div style="flex:${n||1};background:${PH[p]}">${esc(p)} · ${n}</div>`).join('');
+  $('filters').innerHTML=['Todas',...Object.keys(PH)].map(p=>`<button class="chip" data-act="fph" data-v="${esc(p)}" aria-pressed="${fPh===p}">${esc(p)}</button>`).join('')
+    +'<span style="width:12px"></span>'+[['todos','Todo el equipo'],...D.roles.map(r=>[r.id,r.name])].map(([v,l])=>`<button class="chip" data-act="fwho" data-v="${esc(v)}" aria-pressed="${fWho===v}">${esc(l)}</button>`).join('');
+
+  const list=D.stages.filter(s=>(fPh==='Todas'||s.ph===fPh)&&(fWho==='todos'||s.who.includes(fWho)));
+  $('tl').innerHTML=list.length?list.map(s=>`<li class="stage ${s.s?'ok':''}" style="--ph:${PH[s.ph]||'#4fb3e8'}">
+      <div class="when">${esc(s.when)}<small>${esc(s.ph)}</small></div><div class="rail"><i></i></div>
+      <div class="sc"><div class="hd"><h3 contenteditable data-ed="st-title" data-s="${esc(s.id)}">${esc(s.title)}</h3>
+        <button class="vst" data-act="vst" data-s="${esc(s.id)}">${s.s?'Validada':'Por validar'}</button></div>
+        <div class="owners">${D.roles.map(r=>`<button class="own" data-p="${esc(r.id)}" style="--c:var(--c-${esc(r.id)})" data-act="own" data-s="${esc(s.id)}" data-r="${esc(r.id)}" aria-pressed="${s.who.includes(r.id)}">${esc(r.name)}</button>`).join('')}</div>
+        <p contenteditable data-ed="st-what" data-s="${esc(s.id)}">${esc(s.what)}</p>
+        <div class="meta"><div><b>Sale de la etapa cuando</b><span contenteditable data-ed="st-out" data-s="${esc(s.id)}">${esc(s.out)}</span></div><div><b>Se mide con</b><span contenteditable data-ed="st-kpi" data-s="${esc(s.id)}">${esc(s.kpi)}</span></div></div>
+      </div></li>`).join(''):'<li class="lead">Ninguna etapa con ese filtro.</li>';
+
+  $('risks').innerHTML=D.risks.map(r=>`<li class="risk ${r.done?'done':''}"><input type="checkbox" data-act="risk" data-k="${esc(r.id)}" ${r.done?'checked':''} aria-label="Resuelto"><span contenteditable data-ed="risk" data-k="${esc(r.id)}">${esc(r.t)}</span><span class="tag">${esc(person(r.who)?.name||'')}</span><button class="x" data-act="delRisk" data-k="${esc(r.id)}" aria-label="Eliminar riesgo">×</button></li>`).join('');
+  $('log').innerHTML=D.log.slice(0,15).map(l=>`<li><time>${esc(l.d)}</time><span>${esc(l.m)}</span></li>`).join('');
+}
+
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,r=b.dataset.r&&person(b.dataset.r),s=b.dataset.s&&D.stages.find(x=>x.id===b.dataset.s);
+  if(a==='cycle'){const t=r.tasks.find(x=>x.id===b.dataset.t);t.s=(t.s+1)%3;save(`${r.name}: «${t.t}» → ${ST[t.s]}`)}
+  else if(a==='delTask'){const t=r.tasks.find(x=>x.id===b.dataset.t);r.tasks=r.tasks.filter(x=>x!==t);save(`${r.name}: tarea eliminada «${t.t}»`)}
+  else if(a==='delArea'){const [x]=r.areas.splice(+b.dataset.i,1);save(`${r.name}: responsabilidad quitada «${x}»`)}
+  else if(a==='addTask'||a==='addArea'){const k=a==='addTask'?'task':'area',inp=document.querySelector(`input[data-in="${k}"][data-r="${r.id}"]`),v=inp.value.trim();if(!v)return inp.focus();
+    if(k==='task')r.tasks.push({id:uid('t'),t:v,s:0});else r.areas.push(v);save(`${r.name}: ${k==='task'?'nueva tarea':'nueva responsabilidad'} «${v}»`)}
+  else if(a==='vst'){s.s=s.s?0:1;save(`Etapa «${s.title}» ${s.s?'validada':'vuelve a por validar'}`)}
+  else if(a==='own'){const on=s.who.includes(r.id);if(on&&s.who.length===1)return flash('Cada etapa necesita al menos un responsable');s.who=on?s.who.filter(x=>x!==r.id):[...s.who,r.id];save(`Etapa «${s.title}»: ${r.name} ${on?'deja de ser':'pasa a ser'} responsable`)}
+  else if(a==='fph'){fPh=b.dataset.v;render()}
+  else if(a==='fwho'){fWho=b.dataset.v;render()}
+  else if(a==='risk'){const k=D.risks.find(x=>x.id===b.dataset.k);k.done=b.checked;save(`Riesgo ${k.done?'resuelto':'reabierto'}: «${k.t}»`)}
+  else if(a==='delRisk'){const k=D.risks.find(x=>x.id===b.dataset.k);D.risks=D.risks.filter(x=>x!==k);save(`Riesgo eliminado: «${k.t}»`)}
+  else if(a==='addRisk'){const v=$('newRisk').value.trim();if(!v)return $('newRisk').focus();D.risks.push({id:uid('r'),t:v,who:'alvaro',done:false});save(`Nuevo riesgo: «${v}»`)}
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.matches('[contenteditable]')){e.preventDefault();e.target.blur()}
+  if(e.key==='Enter'&&e.target.matches('input[data-in],#newRisk')){e.preventDefault();e.target.nextElementSibling.click()}
+});
+
+document.addEventListener('focusout',e=>{
+  const el=e.target;if(!el.matches('[contenteditable]'))return;
+  const v=el.textContent.replace(/\s+/g,' ').trim(),k=el.dataset.ed,r=el.dataset.r&&person(el.dataset.r);
+  const s=el.dataset.s&&D.stages.find(x=>x.id===el.dataset.s);
+  let obj,f,old;
+  if(k==='role'){obj=r;f='role'}
+  else if(k==='area'){old=r.areas[+el.dataset.i];if(!v){r.areas.splice(+el.dataset.i,1);return save(`${r.name}: responsabilidad quitada «${old}»`)}if(v!==old){r.areas[+el.dataset.i]=v;save(`${r.name}: responsabilidad editada`)}return}
+  else if(k==='task'){obj=r.tasks.find(x=>x.id===el.dataset.t);f='t';if(!v){r.tasks=r.tasks.filter(x=>x!==obj);return save(`${r.name}: tarea eliminada «${obj.t}»`)}}
+  else if(k==='risk'){obj=D.risks.find(x=>x.id===el.dataset.k);f='t'}
+  else if(k&&k.startsWith('st-')){obj=s;f=k.slice(3)}
+  if(!obj||!v){render();return}
+  if(obj[f]!==v){obj[f]=v;save(`Texto editado: «${v.slice(0,60)}»`)}
+});
+
+$('copy').addEventListener('click',async()=>{
+  const txt=JSON.stringify({...D,rev:D.rev},null,2);
+  try{await navigator.clipboard.writeText(txt);flash('JSON copiado: pégalo en roadmap.json del repo')}
+  catch(err){const t=document.createElement('textarea');t.value=txt;document.body.append(t);t.select();try{document.execCommand('copy');flash('JSON copiado')}catch(x){flash('No se pudo copiar')}t.remove()}
+});
+$('reset').addEventListener('click',()=>{
+  if(!local)return flash('No hay cambios locales');
+  if($('reset').dataset.c!=='1'){$('reset').dataset.c='1';$('reset').textContent='¿Seguro? Pulsa otra vez';setTimeout(()=>{$('reset').dataset.c='';$('reset').textContent='Descartar cambios locales'},4000);return}
+  store.del();D=structuredClone(base);local=false;$('reset').dataset.c='';$('reset').textContent='Descartar cambios locales';render();flash('Volviste a la versión del repo');
+});
+
+fetch('roadmap.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+  base=j;const L=store.get();
+  if(L&&L.rev===j.rev&&L.data){D=L.data;local=true}
+  else{D=structuredClone(j);if(L){store.del();setTimeout(()=>flash('El repo tiene una versión más nueva: se descartaron cambios locales antiguos'),50)}}
+  render();
+}).catch(()=>{$('sync').textContent='No se pudo cargar roadmap.json';$('team').innerHTML='<p class="lead">Abre esta página desde evo-launch.agency para cargar los datos.</p>'});
+}
+</script>
+</body>
+</html>
